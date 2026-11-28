@@ -70,7 +70,8 @@ public sealed class NutritionProfilesController(ApplicationDbContext db) : Contr
         profile.DailyCaloriesTarget = request.DailyCaloriesTarget;
         profile.DailyProteinsTargetG = request.DailyProteinsTargetG;
         profile.DailyFatsTargetG = request.DailyFatsTargetG;
-        profile.DailyCarbohydratesTargetG = request.DailyCarbohydratesTargetG;
+        profile.DailyCarbohydratesTargetG = request.DailyCarbohydratesTargetG,
+        profile.MealsPerDay = request.MealsPerDay;
     }
 
     private static NutritionProfileDto ToDto(NutritionProfile profile) =>
@@ -78,5 +79,6 @@ public sealed class NutritionProfilesController(ApplicationDbContext db) : Contr
             profile.DailyCaloriesTarget,
             profile.DailyProteinsTargetG,
             profile.DailyFatsTargetG,
-            profile.DailyCarbohydratesTargetG);
+            profile.DailyCarbohydratesTargetG,
+            profile.MealsPerDay);
 }

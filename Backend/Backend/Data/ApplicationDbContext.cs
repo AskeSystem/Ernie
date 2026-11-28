@@ -53,7 +53,8 @@ public class ApplicationDbContext : DbContext
                 entity.Property(x => x.DailyCaloriesTarget).HasColumnName("daily_calories_target").HasPrecision(10, 2);
                 entity.Property(x => x.DailyProteinsTargetG).HasColumnName("daily_proteins_target_g").HasPrecision(10, 2);
                 entity.Property(x => x.DailyFatsTargetG).HasColumnName("daily_fats_target_g").HasPrecision(10, 2);
-                entity.Property(x => x.DailyCarbohydratesTargetG).HasColumnName("daily_carbohydrates_target_g").HasPrecision(10, 2);   
+                entity.Property(x => x.DailyCarbohydratesTargetG).HasColumnName("daily_carbohydrates_target_g").HasPrecision(10, 2);
+                entity.Property(x => x.MealsPerDay).HasColumnName("meals_per_day");
             }
         );
 
@@ -221,7 +222,7 @@ public class ApplicationDbContext : DbContext
             entity.Property(x => x.ServingOrder).HasColumnName("serving_order").HasDefaultValue((short)1).HasSentinel((short)1);
             entity.Property(x => x.RecipeId).HasColumnName("recipe_id");
             entity.HasOne(x => x.Recipe).WithMany()
-                .HasForeignKey(x => x.RecipeId).OnDelete(DeleteBehavior.Restrict);
+                .HasForeignKey(x => x.RecipeId).OnDelete(DeleteBehavior.SetNull);
             entity.Property(x => x.UserId).HasColumnName("user_id");
             entity.HasOne(x => x.User).WithMany()
                 .HasForeignKey(x => x.UserId).OnDelete(DeleteBehavior.Cascade);

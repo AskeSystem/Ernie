@@ -10,5 +10,6 @@ public sealed record NutritionProfileDto(
     [Range(typeof(decimal), "0", "79228162514264337593543950335")]
     decimal? DailyFatsTargetG,
     [Range(typeof(decimal), "0", "79228162514264337593543950335")]
-    decimal? DailyCarbohydratesTargetG
+    decimal? DailyCarbohydratesTargetG,
+    UInt16  MealsPerDay
 );

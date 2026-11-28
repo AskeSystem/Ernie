@@ -9,5 +9,6 @@ public sealed class NutritionProfile
     public decimal? DailyProteinsTargetG { get; set; }
     public decimal? DailyFatsTargetG { get; set; }
     public decimal? DailyCarbohydratesTargetG { get; set; }
+    public UInt16 MealsPerDay { get; set; }
         
 }

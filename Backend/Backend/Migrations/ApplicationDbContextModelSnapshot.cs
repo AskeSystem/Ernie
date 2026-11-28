@@ -270,6 +270,10 @@ namespace Backend.Migrations
                         .HasColumnType("numeric(10,2)")
                         .HasColumnName("daily_proteins_target_g");
 
+                    b.Property<int>("MealsPerDay")
+                        .HasColumnType("integer")
+                        .HasColumnName("meals_per_day");
+
                     b.Property<int>("OwnerId")
                         .HasColumnType("integer")
                         .HasColumnName("owner_id");
@@ -622,7 +626,7 @@ namespace Backend.Migrations
                     b.HasOne("Backend.Models.Recipe", "Recipe")
                         .WithMany()
                         .HasForeignKey("RecipeId")
-                        .OnDelete(DeleteBehavior.Restrict)
+                        .OnDelete(DeleteBehavior.SetNull)
                         .IsRequired();
 
                     b.HasOne("Backend.Models.User", "User")
