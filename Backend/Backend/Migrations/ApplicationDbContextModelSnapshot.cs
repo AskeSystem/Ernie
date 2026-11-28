@@ -447,12 +447,14 @@ namespace Backend.Migrations
                         .HasColumnType("character varying(128)")
                         .HasColumnName("login");
 
-                    b.Property<string>("PasswordHash")
-                        .IsRequired()
-                        .HasColumnType("text")
-                        .HasColumnName("password_hash");
+                    b.Property<Guid>("SupabaseUserId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("supabase_user_id");
 
                     b.HasKey("Id");
+
+                    b.HasIndex("SupabaseUserId")
+                        .IsUnique();
 
                     b.ToTable("users", "public");
                 });

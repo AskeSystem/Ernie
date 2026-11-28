@@ -1,30 +1,60 @@
+using System.Security.Claims;
 using Backend.Data;
+using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
 
-// Add services to the container.
 builder.Services.AddControllersWithViews();
 
-var connectionString = builder.Configuration.GetConnectionString("DefaultConnection") 
+var connectionString = builder.Configuration.GetConnectionString("DefaultConnection")
     ?? throw new InvalidOperationException("Missing connection string 'DefaultConnection'.");
 
 builder.Services.AddDbContext<ApplicationDbContext>(options =>
     options.UseNpgsql(connectionString));
 
+var authority = builder.Configuration["Supabase:Authority"]?.TrimEnd('/')
+    ?? throw new InvalidOperationException("Missing Supabase:Authority.");
+
+var audience = builder.Configuration["Supabase:Audience"]
+    ?? throw new InvalidOperationException("Missing Supabase:Audience.");
+
+var publishableKey = builder.Configuration["Supabase:PublishableKey"]
+    ?? throw new InvalidOperationException("Missing Supabase:PublishableKey.");
+
+builder.Services
+    .AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
+    .AddJwtBearer(options =>
+    {
+        options.Authority = authority;
+        options.Audience = audience;
+        options.MapInboundClaims = false;
+        options.TokenValidationParameters.RoleClaimType = "roles";
+    });
+
+builder.Services.AddAuthorization(options =>
+{
+    options.AddPolicy("ReadReports", policy =>
+        policy.RequireAuthenticatedUser().RequireRole("ReportReader"));
+});
+
+builder.Services.AddHttpClient("SupabaseAuth", client =>
+{
+    client.BaseAddress = new Uri($"{authority}/");
+    client.DefaultRequestHeaders.Add("apikey", publishableKey);
+});
+
 var app = builder.Build();
 
-// Configure the HTTP request pipeline.
 if (!app.Environment.IsDevelopment())
 {
     app.UseExceptionHandler("/Home/Error");
-    // The default HSTS value is 30 days. You may want to change this for production scenarios, see https://aka.ms/aspnetcore-hsts.
     app.UseHsts();
 }
 
 app.UseHttpsRedirection();
 app.UseRouting();
-
+app.UseAuthentication();
 app.UseAuthorization();
 
 app.MapStaticAssets();
@@ -34,5 +64,9 @@ app.MapControllerRoute(
         pattern: "{controller=Home}/{action=Index}/{id?}")
     .WithStaticAssets();
 
+app.MapGet("/api/me", (ClaimsPrincipal user) =>
+{
+    return Results.Ok(new { userId = user.FindFirstValue("sub") });
+}).RequireAuthorization();
 
 app.Run();

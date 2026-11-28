@@ -9,21 +9,20 @@ using Microsoft.EntityFrameworkCore;
 namespace Backend.Controllers;
 
 [ApiController]
-//[Authorize]
+[Authorize]
 [Route("api/profile")]
 public sealed class NutritionProfilesController(ApplicationDbContext db) : ControllerBase
 {
 
     [HttpGet]
-    public async Task<ActionResult<List<NutritionProfileDto>>> GetAll(
-        CancellationToken ct)
+    public async Task<ActionResult<NutritionProfileDto>> Get(CancellationToken ct)
     {
-        if (!TryGetOwnerId(out var ownerId))
+        if (!TryGetSupabaseUserId(out var supabaseUserId))
             return Forbid();
 
-        var profile = await db.NutritionProfiles
+        var profile = await MyProfiles(supabaseUserId)
             .AsNoTracking()
-            .SingleOrDefaultAsync(p => p.OwnerId == ownerId, ct);
+            .SingleOrDefaultAsync(ct);
 
         if (profile is null)
             return NotFound();
@@ -32,17 +31,16 @@ public sealed class NutritionProfilesController(ApplicationDbContext db) : Contr
     }
     
 
-    [HttpPut("{id:int}")]
+    [HttpPut]
     public async Task<ActionResult<NutritionProfileDto>> Update(
-        int id,
         [FromBody] NutritionProfileDto request,
         CancellationToken ct)
     {
-        if (!TryGetOwnerId(out var ownerId))
+        if (!TryGetSupabaseUserId(out var supabaseUserId))
             return Forbid();
 
-        var profile = await db.NutritionProfiles
-            .SingleOrDefaultAsync(profile => profile.OwnerId == ownerId, ct);
+        var profile = await MyProfiles(supabaseUserId)
+            .SingleOrDefaultAsync(ct);
 
         if (profile is null)
             return NotFound();
@@ -53,15 +51,17 @@ public sealed class NutritionProfilesController(ApplicationDbContext db) : Contr
         return Ok(ToDto(profile));
     }
 
-    private bool TryGetOwnerId(out int ownerId)
+    private bool TryGetSupabaseUserId(out Guid supabaseUserId)
     {
-        ownerId = 1;
-        return true;
+        var claim = User.FindFirst("sub");
+        //Console.WriteLine("Claim: " + claim.Value);
+        var value = claim?.Value;
+        //Console.WriteLine("Value: " + value);
+        return Guid.TryParse(value, out supabaseUserId);
     }
-        
 
-    private IQueryable<NutritionProfile> MyProfiles(int ownerId) =>
-        db.NutritionProfiles.Where(profile => profile.OwnerId == ownerId);
+    private IQueryable<NutritionProfile> MyProfiles(Guid supabaseUserId) =>
+        db.NutritionProfiles.Where(p => p.Owner.SupabaseUserId == supabaseUserId);
 
     private static void ApplyTargets(
         NutritionProfile profile,
@@ -70,7 +70,7 @@ public sealed class NutritionProfilesController(ApplicationDbContext db) : Contr
         profile.DailyCaloriesTarget = request.DailyCaloriesTarget;
         profile.DailyProteinsTargetG = request.DailyProteinsTargetG;
         profile.DailyFatsTargetG = request.DailyFatsTargetG;
-        profile.DailyCarbohydratesTargetG = request.DailyCarbohydratesTargetG,
+        profile.DailyCarbohydratesTargetG = request.DailyCarbohydratesTargetG;
         profile.MealsPerDay = request.MealsPerDay;
     }
 

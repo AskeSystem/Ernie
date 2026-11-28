@@ -37,9 +37,24 @@ public class ApplicationDbContext : DbContext
         {
             entity.ToTable("users", "public");
             entity.HasKey(x => x.Id);
-            entity.Property(x => x.Id).HasColumnName("id").UseIdentityAlwaysColumn();
-            entity.Property(x => x.Login).HasColumnName("login").HasMaxLength(128);
-            entity.Property(x => x.PasswordHash).HasColumnName("password_hash");
+
+            entity.Property(x => x.Id)
+                .HasColumnName("id")
+                .UseIdentityAlwaysColumn();
+
+            entity.Property(x => x.Login)
+                .HasColumnName("login")
+                .HasMaxLength(128)
+                .IsRequired();
+
+            entity.Property(x => x.SupabaseUserId)
+                .HasColumnName("supabase_user_id")
+                .HasColumnType("uuid")
+                .ValueGeneratedNever()
+                .IsRequired();
+
+            entity.HasIndex(x => x.SupabaseUserId)
+                .IsUnique();
         });
 
         modelBuilder.Entity<NutritionProfile>(entity => 

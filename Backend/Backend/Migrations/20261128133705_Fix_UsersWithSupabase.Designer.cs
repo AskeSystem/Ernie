@@ -12,8 +12,8 @@ using Npgsql.EntityFrameworkCore.PostgreSQL.Metadata;
 namespace Backend.Migrations
 {
     [DbContext(typeof(ApplicationDbContext))]
-    [Migration("20261122175901_AddSeeding")]
-    partial class AddSeeding
+    [Migration("20261128133705_Fix_UsersWithSupabase")]
+    partial class Fix_UsersWithSupabase
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -273,6 +273,10 @@ namespace Backend.Migrations
                         .HasColumnType("numeric(10,2)")
                         .HasColumnName("daily_proteins_target_g");
 
+                    b.Property<int>("MealsPerDay")
+                        .HasColumnType("integer")
+                        .HasColumnName("meals_per_day");
+
                     b.Property<int>("OwnerId")
                         .HasColumnType("integer")
                         .HasColumnName("owner_id");
@@ -446,12 +450,14 @@ namespace Backend.Migrations
                         .HasColumnType("character varying(128)")
                         .HasColumnName("login");
 
-                    b.Property<string>("PasswordHash")
-                        .IsRequired()
-                        .HasColumnType("text")
-                        .HasColumnName("password_hash");
+                    b.Property<Guid>("SupabaseUserId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("supabase_user_id");
 
                     b.HasKey("Id");
+
+                    b.HasIndex("SupabaseUserId")
+                        .IsUnique();
 
                     b.ToTable("users", "public");
                 });
@@ -625,7 +631,7 @@ namespace Backend.Migrations
                     b.HasOne("Backend.Models.Recipe", "Recipe")
                         .WithMany()
                         .HasForeignKey("RecipeId")
-                        .OnDelete(DeleteBehavior.Restrict)
+                        .OnDelete(DeleteBehavior.SetNull)
                         .IsRequired();
 
                     b.HasOne("Backend.Models.User", "User")
