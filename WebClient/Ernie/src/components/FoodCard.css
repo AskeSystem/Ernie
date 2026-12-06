@@ -87,3 +87,45 @@
 .food-macros strong {
     font-size: 14px;
 }
+
+.food-card {
+  display: flex;
+  flex-direction: column;
+}
+
+.food-content {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.food-dietary-labels {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 15px 0;
+}
+
+.food-dietary-labels span {
+  background: #e7f2e4;
+  color: #35613b;
+  padding: 5px 10px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.food-details-button {
+  width: 100%;
+  border: none;
+  background: var(--primary);
+  color: white;
+  padding: 12px;
+  border-radius: 10px;
+  font-weight: 800;
+  margin-top: auto;
+}
+
+.food-details-button:hover {
+  background: var(--primary-dark);
+}

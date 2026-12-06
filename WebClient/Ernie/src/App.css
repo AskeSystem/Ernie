@@ -385,3 +385,151 @@
     height: 200px;
   }
 }
+
+/* FOOD FILTERS */
+
+.clear-filters-button {
+  background: var(--primary-light);
+  color: var(--primary);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 12px 18px;
+  font-weight: 800;
+}
+
+.clear-filters-button:hover {
+  background: var(--border);
+}
+
+.empty-state button {
+  border: none;
+  margin-top: 15px;
+}
+
+
+/* FOOD DETAILS */
+
+.food-details {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 30px;
+  margin-bottom: 30px;
+}
+
+.food-details button {
+  border: none;
+}
+
+.food-detail-layout {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: 30px;
+  align-items: center;
+  margin-top: 25px;
+}
+
+.food-detail-image {
+  height: 220px;
+  background: var(--primary-light);
+  border-radius: 14px;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: var(--text-muted);
+}
+
+.food-detail-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.food-details h2 {
+  color: var(--primary);
+  font-size: 32px;
+  margin: 12px 0;
+}
+
+.food-details h3 {
+  color: var(--primary);
+  margin: 28px 0 15px;
+}
+
+.food-details p {
+  color: var(--text-muted);
+}
+
+
+/* ALLERGEN INFORMATION */
+
+.allergen-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.allergen-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  border: 1px solid;
+  border-radius: 10px;
+  padding: 14px 18px;
+}
+
+.allergen-contains {
+  background: #fff0f0;
+  color: #a52832;
+  border-color: #efb4b4;
+}
+
+.allergen-may-contain {
+  background: #fff0d6;
+  color: #946313;
+  border-color: #e5bd75;
+}
+
+.allergen-empty {
+  background: var(--background);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 15px;
+}
+
+.allergen-note {
+  font-size: 13px;
+  line-height: 1.6;
+  margin-top: 15px;
+}
+
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 700px) {
+
+  .food-details {
+    padding: 20px;
+  }
+
+  .food-detail-layout {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .food-detail-image {
+    height: 220px;
+  }
+
+  .food-details h2 {
+    font-size: 26px;
+  }
+
+  .food-filters select,
+  .clear-filters-button {
+    width: 100%;
+  }
+
+}

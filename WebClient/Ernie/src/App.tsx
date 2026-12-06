@@ -11,7 +11,9 @@ import ProfilePage from './pages/ProfilePage'
 
 import { mockRecipes } from './data/mockRecipes'
 import { mockFoods } from './data/mockFoods'
+
 import type { Recipe } from './types/Recipe'
+import type { Food } from './types/Food'
 
 import './App.css'
 
@@ -20,7 +22,11 @@ function App() {
   const [recipes, setRecipes] =
     useState<Recipe[]>(mockRecipes)
 
+  const [foods] =
+    useState<Food[]>(mockFoods)
+
   return (
+
     <BrowserRouter>
 
       <Navbar />
@@ -34,7 +40,11 @@ function App() {
 
         <Route
           path="/foods"
-          element={<FoodsPage />}
+          element={
+            <FoodsPage
+              foods={foods}
+            />
+          }
         />
 
         <Route
@@ -43,7 +53,7 @@ function App() {
             <RecipesPage
               recipes={recipes}
               setRecipes={setRecipes}
-              foods={mockFoods}
+              foods={foods}
             />
           }
         />
@@ -61,6 +71,7 @@ function App() {
       </Routes>
 
     </BrowserRouter>
+
   )
 }
 
