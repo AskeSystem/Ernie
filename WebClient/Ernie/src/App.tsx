@@ -15,6 +15,7 @@ import { mockFoods } from './data/mockFoods'
 import type { Recipe } from './types/Recipe'
 import type { Food } from './types/Food'
 import type { NutritionProfile } from './types/NutritionProfile'
+import type { MealPlan } from './types/MealPlan'
 
 import './App.css'
 
@@ -29,6 +30,10 @@ function App() {
 
   const [profile, setProfile] =
     useState<NutritionProfile | null>(null)
+
+  const [plan, setPlan] =
+    useState<MealPlan | null>(null)
+
 
   return (
 
@@ -65,7 +70,15 @@ function App() {
 
         <Route
           path="/meal-planner"
-          element={<MealPlannerPage />}
+          element={
+            <MealPlannerPage
+              foods={foods}
+              recipes={recipes}
+              profile={profile}
+              plan={plan}
+              onPlanChange={setPlan}
+            />
+          }
         />
 
         <Route
