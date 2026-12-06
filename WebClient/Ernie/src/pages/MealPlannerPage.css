@@ -370,3 +370,503 @@
   }
 
 }
+
+/* SAVE PLAN BUTTON */
+
+.save-plan-button {
+  background: #35613b;
+  color: white;
+  border: none;
+  border-radius: 30px;
+  padding: 14px 24px;
+  font-weight: 800;
+}
+
+.save-plan-button:hover {
+  background: #294d2e;
+}
+
+
+/* SAVE SUCCESS MESSAGE */
+
+.plan-save-success {
+  background: #e7f2e4;
+  color: #35613b;
+  border: 1px solid #b7d5b9;
+  border-radius: 12px;
+  padding: 15px 20px;
+  font-weight: 700;
+  margin-bottom: 25px;
+}
+
+
+/* SAVED PLANS SECTION */
+
+.saved-plans-section {
+  margin-top: 45px;
+  padding-top: 30px;
+  border-top: 1px solid var(--border);
+}
+
+.saved-plans-section h2 {
+  color: var(--primary);
+}
+
+.saved-plans-description {
+  color: var(--text-muted);
+  font-size: 14px;
+  line-height: 1.7;
+  margin-bottom: 25px;
+}
+
+
+/* SAVED PLAN GRID */
+
+.saved-plans-grid {
+  display: grid;
+  grid-template-columns:
+    repeat(auto-fill, minmax(240px, 1fr));
+  gap: 20px;
+}
+
+.saved-plan-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 24px;
+  transition: transform 0.2s ease;
+}
+
+.saved-plan-card:hover {
+  transform: translateY(-3px);
+}
+
+.saved-plan-label {
+  color: var(--red);
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 1.5px;
+}
+
+.saved-plan-card h3 {
+  color: var(--primary);
+  font-size: 22px;
+  margin: 12px 0 5px;
+}
+
+.saved-plan-card p {
+  color: var(--text-muted);
+  margin: 5px 0;
+}
+
+.saved-plan-calories {
+  color: var(--red);
+  font-size: 26px;
+  font-weight: 900;
+  margin: 15px 0 20px;
+}
+
+.saved-plan-card button {
+  width: 100%;
+  border: none;
+  margin-top: auto;
+}
+
+
+/* SAVED PLAN DETAILS */
+
+.saved-plan-details {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 28px;
+  margin-top: 30px;
+}
+
+.saved-plan-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.saved-plan-header h2 {
+  margin: 10px 0;
+}
+
+.saved-plan-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.saved-plan-actions button {
+  border: none;
+}
+
+
+/* HISTORICAL MEAL LIST */
+
+.saved-meals-list {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.saved-meal-row {
+  display: grid;
+  grid-template-columns: 1fr 1.5fr;
+  align-items: center;
+  gap: 20px;
+  padding: 20px;
+  background: var(--background);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+}
+
+.saved-meal-type {
+  color: var(--red);
+  font-size: 12px;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.saved-meal-row h3 {
+  color: var(--primary);
+  margin: 8px 0;
+}
+
+.saved-meal-row p {
+  color: var(--text-muted);
+  font-size: 14px;
+  margin: 0;
+}
+
+.saved-meal-nutrition {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+
+.saved-meal-nutrition div {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.saved-meal-nutrition span {
+  color: var(--text-muted);
+  font-size: 12px;
+}
+
+.saved-meal-nutrition strong {
+  color: var(--primary);
+  font-size: 15px;
+}
+
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 800px) {
+
+  .saved-meal-row {
+    grid-template-columns: 1fr;
+  }
+
+}
+
+
+@media (max-width: 600px) {
+
+  .saved-plans-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .saved-plan-details {
+    padding: 18px;
+  }
+
+  .saved-meal-nutrition {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+  }
+
+  .saved-plan-actions {
+    width: 100%;
+  }
+
+  .saved-plan-actions button {
+    flex: 1;
+  }
+
+}
+
+/* SAVE PLAN BUTTON */
+
+.save-plan-button {
+  background: #35613b;
+  color: white;
+  border: none;
+  border-radius: 30px;
+  padding: 14px 24px;
+  font-weight: 800;
+}
+
+.save-plan-button:hover {
+  background: #294d2e;
+}
+
+
+/* SAVE SUCCESS MESSAGE */
+
+.plan-save-success {
+  background: #e7f2e4;
+  color: #35613b;
+  border: 1px solid #b7d5b9;
+  border-radius: 12px;
+  padding: 15px 20px;
+  font-weight: 700;
+  margin-bottom: 25px;
+}
+
+
+/* SAVED PLANS SECTION */
+
+.saved-plans-section {
+  margin-top: 45px;
+  padding-top: 30px;
+  border-top: 1px solid var(--border);
+}
+
+.saved-plans-section h2 {
+  color: var(--primary);
+}
+
+.saved-plans-description {
+  color: var(--text-muted);
+  font-size: 14px;
+  line-height: 1.7;
+  margin-bottom: 25px;
+}
+
+
+/* SAVED PLAN GRID */
+
+.saved-plans-grid {
+  display: grid;
+  grid-template-columns:
+    repeat(auto-fill, minmax(240px, 1fr));
+  gap: 20px;
+}
+
+.saved-plan-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 24px;
+  transition: transform 0.2s ease;
+}
+
+.saved-plan-card:hover {
+  transform: translateY(-3px);
+}
+
+.saved-plan-label {
+  color: var(--red);
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 1.5px;
+}
+
+.saved-plan-card h3 {
+  color: var(--primary);
+  font-size: 22px;
+  margin: 12px 0 5px;
+}
+
+.saved-plan-card p {
+  color: var(--text-muted);
+  margin: 5px 0;
+}
+
+.saved-plan-calories {
+  color: var(--red);
+  font-size: 26px;
+  font-weight: 900;
+  margin: 15px 0 20px;
+}
+
+.saved-plan-card button {
+  width: 100%;
+  border: none;
+  margin-top: auto;
+}
+
+
+/* SAVED PLAN DETAILS */
+
+.saved-plan-details {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 28px;
+  margin-top: 30px;
+}
+
+.saved-plan-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.saved-plan-header h2 {
+  margin: 10px 0;
+}
+
+.saved-plan-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.saved-plan-actions button {
+  border: none;
+}
+
+
+/* HISTORICAL MEAL LIST */
+
+.saved-meals-list {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.saved-meal-row {
+  display: grid;
+  grid-template-columns: 1fr 1.5fr;
+  align-items: center;
+  gap: 20px;
+  padding: 20px;
+  background: var(--background);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+}
+
+.saved-meal-type {
+  color: var(--red);
+  font-size: 12px;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.saved-meal-row h3 {
+  color: var(--primary);
+  margin: 8px 0;
+}
+
+.saved-meal-row p {
+  color: var(--text-muted);
+  font-size: 14px;
+  margin: 0;
+}
+
+.saved-meal-nutrition {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+
+.saved-meal-nutrition div {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.saved-meal-nutrition span {
+  color: var(--text-muted);
+  font-size: 12px;
+}
+
+.saved-meal-nutrition strong {
+  color: var(--primary);
+  font-size: 15px;
+}
+
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 800px) {
+
+  .saved-meal-row {
+    grid-template-columns: 1fr;
+  }
+
+}
+
+@media (max-width: 600px) {
+
+  .saved-plans-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .saved-plan-details {
+    padding: 18px;
+  }
+
+  .saved-meal-nutrition {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+  }
+
+  .saved-plan-actions {
+    width: 100%;
+  }
+
+  .saved-plan-actions button {
+    flex: 1;
+  }
+
+}
+
+
+/* DELETE SAVED MEAL PLAN BUTTON */
+
+.delete-plan-button {
+
+  background: transparent;
+  color: var(--red);
+
+  border: 1px solid var(--red);
+  border-radius: 30px;
+
+  padding: 14px 24px;
+
+  font-weight: 800;
+
+  transition: background 0.2s, color 0.2s;
+
+}
+
+.delete-plan-button:hover {
+
+  background: var(--red);
+  color: white;
+
+}
+
+.delete-plan-button:focus-visible {
+
+  outline: 2px solid var(--red);
+  outline-offset: 3px;
+
+}

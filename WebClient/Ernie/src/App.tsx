@@ -15,7 +15,11 @@ import { mockFoods } from './data/mockFoods'
 import type { Recipe } from './types/Recipe'
 import type { Food } from './types/Food'
 import type { NutritionProfile } from './types/NutritionProfile'
-import type { MealPlan } from './types/MealPlan'
+
+import type {
+  MealPlan,
+  SavedMealPlan
+} from './types/MealPlan'
 
 import './App.css'
 
@@ -33,6 +37,59 @@ function App() {
 
   const [plan, setPlan] =
     useState<MealPlan | null>(null)
+
+
+  // NEW: SAVED MEAL PLANS
+
+  const [savedPlans, setSavedPlans] =
+    useState<SavedMealPlan[]>([])
+
+
+  // SAVE OR UPDATE A PLAN
+
+  function saveMealPlan(newPlan: SavedMealPlan) {
+
+    setSavedPlans(previousPlans => {
+
+      const existingPlan = previousPlans.some(
+        item => item.date === newPlan.date
+      )
+
+
+      // UPDATE EXISTING DATE
+
+      if (existingPlan) {
+
+        return previousPlans.map(item =>
+
+          item.date === newPlan.date
+            ? newPlan
+            : item
+
+        )
+
+      }
+
+
+      // ADD NEW DATE
+
+      return [...previousPlans, newPlan]
+
+    })
+
+  }
+
+  // DELETE A SAVED MEAL PLAN
+
+function deleteMealPlan(date: string) {
+
+  setSavedPlans(previousPlans =>
+    previousPlans.filter(
+      plan => plan.date !== date
+    )
+  )
+
+}
 
 
   return (
@@ -77,6 +134,9 @@ function App() {
               profile={profile}
               plan={plan}
               onPlanChange={setPlan}
+              savedPlans={savedPlans}
+              onSavePlan={saveMealPlan}
+              onDeletePlan={deleteMealPlan}
             />
           }
         />
@@ -97,6 +157,7 @@ function App() {
     </BrowserRouter>
 
   )
+
 }
 
 export default App

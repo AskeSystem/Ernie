@@ -266,6 +266,11 @@ export function generateMealPlan(
   let currentTotal = emptyNutrition()
 
 
+  // Remember recipes already selected today
+
+  const usedRecipeIds = new Set<number>()
+
+
   // Try portions from 0.5 to 3
   // in increments of 0.25
 
@@ -323,6 +328,9 @@ export function generateMealPlan(
     }
 
 
+    // Find recipes compatible with the user's profile
+    // and the current meal type
+
     const suitableRecipes = getSuitableRecipes(
       mealType,
       recipes,
@@ -331,11 +339,14 @@ export function generateMealPlan(
     )
 
 
-    let bestRecipe: Recipe | null = null
+    // Store the best portion size and score
+    // for every compatible recipe
 
-    let bestPortions = 1
-
-    let bestScore = Infinity
+    const candidates: {
+      recipe: Recipe
+      portions: number
+      score: number
+    }[] = []
 
 
     // Evaluate each compatible recipe
@@ -347,6 +358,10 @@ export function generateMealPlan(
         foods
       )
 
+      let bestPortions = 1
+
+      let bestScore = Infinity
+
 
       // Evaluate different portion sizes
 
@@ -356,6 +371,10 @@ export function generateMealPlan(
           perPortion,
           portions
         )
+
+
+        // Calculate how closely this portion
+        // matches the desired nutrition
 
         const score = calculateScore(
           mealNutrition,
@@ -368,16 +387,144 @@ export function generateMealPlan(
 
           bestScore = score
 
-          bestRecipe = recipe
-
           bestPortions = portions
 
         }
 
       }
 
+
+      // Store the best result for this recipe
+
+      if (Number.isFinite(bestScore)) {
+
+        candidates.push({
+
+          recipe: recipe,
+
+          portions: bestPortions,
+
+          score: bestScore
+
+        })
+
+      }
+
     }
 
+
+    // Prefer recipes that have not already
+    // been selected for another meal today
+
+    const unusedCandidates = candidates.filter(
+      candidate =>
+        !usedRecipeIds.has(candidate.recipe.id)
+    )
+
+
+    // If all compatible recipes have already
+    // been used, allow repetition
+
+    const availableCandidates =
+      unusedCandidates.length > 0
+        ? unusedCandidates
+        : candidates
+
+
+    // Sort recipes from best to worst
+    // nutritional match
+
+    availableCandidates.sort(
+      (a, b) => a.score - b.score
+    )
+
+
+    // Select the three best matching recipes
+
+    // SELECT RECIPES USING WEIGHTED RANDOM SELECTION
+
+let selectedCandidate: {
+  recipe: Recipe
+  portions: number
+  score: number
+} | null = null
+
+
+if (availableCandidates.length > 0) {
+
+  // Find the best nutritional score
+
+  const bestScore =
+    availableCandidates[0].score
+
+
+  // Allow recipes reasonably close to the best score
+
+  const scoreLimit =
+    bestScore + Math.max(bestScore * 0.5, 0.01)
+
+
+  const qualifiedCandidates =
+    availableCandidates.filter(
+      candidate => candidate.score <= scoreLimit
+    )
+
+
+  // Give better nutritional matches higher weights
+
+  const weightedCandidates =
+    qualifiedCandidates.map(candidate => ({
+
+      candidate,
+
+      weight: Math.exp(
+        -3 * (candidate.score - bestScore) /
+        (scoreLimit - bestScore)
+      )
+
+    }))
+
+
+  // Calculate the sum of all weights
+
+  const totalWeight = weightedCandidates.reduce(
+
+    (total, item) => total + item.weight,
+
+    0
+
+  )
+
+
+  // Generate a random value within the total weight
+
+  let randomValue =
+    Math.random() * totalWeight
+
+
+  // Fallback to the best candidate
+
+  selectedCandidate =
+    availableCandidates[0]
+
+
+  // Select a recipe according to its weight
+
+  for (const item of weightedCandidates) {
+
+    randomValue -= item.weight
+
+    if (randomValue <= 0) {
+
+      selectedCandidate = item.candidate
+
+      break
+
+    }
+
+  }
+
+}
 
     // Create the selected meal
 
@@ -387,13 +534,30 @@ export function generateMealPlan(
 
       mealType,
 
-      recipeId: bestRecipe?.id ?? null,
+      recipeId: selectedCandidate
+        ? selectedCandidate.recipe.id
+        : null,
 
-      portions: bestPortions
+      portions: selectedCandidate
+        ? selectedCandidate.portions
+        : 1
 
     }
 
+
     meals.push(meal)
+
+
+    // Remember the selected recipe
+    // to avoid unnecessary repetition
+
+    if (selectedCandidate) {
+
+      usedRecipeIds.add(
+        selectedCandidate.recipe.id
+      )
+
+    }
 
 
     // Update the running daily total
