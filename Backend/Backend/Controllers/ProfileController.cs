@@ -1,84 +1,102 @@
-using System.Security.Claims;
-using Backend.Data;
 using Backend.DTO;
+using Backend.Data;
 using Backend.Models;
-using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 
-namespace Backend.Controllers;
-
-[ApiController]
-[Authorize]
-[Route("api/profile")]
-public sealed class NutritionProfilesController(ApplicationDbContext db) : ControllerBase
+namespace Backend.Controllers
 {
-
-    [HttpGet]
-    public async Task<ActionResult<NutritionProfileDto>> Get(CancellationToken ct)
+    [Route("api/profile")]
+    public sealed class NutritionProfilesController : CurrentUserController
     {
-        if (!TryGetSupabaseUserId(out var supabaseUserId))
-            return Forbid();
+        private readonly ApplicationDbContext _db;
 
-        var profile = await MyProfiles(supabaseUserId)
-            .AsNoTracking()
-            .SingleOrDefaultAsync(ct);
+        public NutritionProfilesController(ApplicationDbContext db) : base(db)
+        {
+            _db = db;
+        }
 
-        if (profile is null)
-            return NotFound();
+        // GET: /api/profile
+        [HttpGet]
+        public async Task<ActionResult<NutritionProfileDto>> Get(CancellationToken ct)
+        {
+            var profile = await _db.NutritionProfiles.Where(p => p.OwnerId == CurrentUserId)
+                .AsNoTracking()
+                .SingleOrDefaultAsync(ct);
 
-        return Ok(ToDto(profile));
+            if (profile is null)
+            {
+                return NotFound();
+            }
+
+            return Ok(ToDto(profile));
+        }
+
+        // POST: /api/profile
+        [HttpPost]
+        public async Task<ActionResult<NutritionProfileDto>> Create(NutritionProfileDto request, CancellationToken ct)
+        {
+            if (request.MealsPerDay == 0)
+            {
+                return BadRequest("Meals per day must be positive.");
+            }
+
+            if (await _db.NutritionProfiles.AnyAsync(p => p.OwnerId == CurrentUserId, ct))
+            {
+                return Conflict("A nutrition profile already exists.");
+            }
+
+            var profile = new NutritionProfile { OwnerId = CurrentUserId };
+            ApplyTargets(profile, request);
+            _db.NutritionProfiles.Add(profile);
+            await _db.SaveChangesAsync(ct);
+            return CreatedAtAction(nameof(Get), ToDto(profile));
+        }
+
+        // PUT: /api/profile
+        [HttpPut]
+        public async Task<ActionResult<NutritionProfileDto>> Update(
+            [FromBody] NutritionProfileDto request,
+            CancellationToken ct)
+        {
+            var profile = await _db.NutritionProfiles.Where(p => p.OwnerId == CurrentUserId)
+                .SingleOrDefaultAsync(ct);
+
+            if (profile is null)
+            {
+                return NotFound();
+            }
+
+            if (request.MealsPerDay == 0)
+            {
+                return BadRequest("Meals per day must be positive.");
+            }
+
+            ApplyTargets(profile, request);
+            await _db.SaveChangesAsync(ct);
+
+            return Ok(ToDto(profile));
+        }
+
+        private static void ApplyTargets(
+            NutritionProfile profile,
+            NutritionProfileDto request)
+        {
+            profile.DailyCaloriesTarget = request.DailyCaloriesTarget;
+            profile.DailyProteinsTargetG = request.DailyProteinsTargetG;
+            profile.DailyFatsTargetG = request.DailyFatsTargetG;
+            profile.DailyCarbohydratesTargetG = request.DailyCarbohydratesTargetG;
+            profile.MealsPerDay = request.MealsPerDay;
+        }
+
+        private static NutritionProfileDto ToDto(NutritionProfile profile)
+        {
+            return new(
+                profile.DailyCaloriesTarget,
+                profile.DailyProteinsTargetG,
+                profile.DailyFatsTargetG,
+                profile.DailyCarbohydratesTargetG,
+                profile.MealsPerDay);
+        }
     }
-    
-
-    [HttpPut]
-    public async Task<ActionResult<NutritionProfileDto>> Update(
-        [FromBody] NutritionProfileDto request,
-        CancellationToken ct)
-    {
-        if (!TryGetSupabaseUserId(out var supabaseUserId))
-            return Forbid();
-
-        var profile = await MyProfiles(supabaseUserId)
-            .SingleOrDefaultAsync(ct);
-
-        if (profile is null)
-            return NotFound();
-
-        ApplyTargets(profile, request);
-        await db.SaveChangesAsync(ct);
-
-        return Ok(ToDto(profile));
-    }
-
-    private bool TryGetSupabaseUserId(out Guid supabaseUserId)
-    {
-        var claim = User.FindFirst("sub");
-        //Console.WriteLine("Claim: " + claim.Value);
-        var value = claim?.Value;
-        //Console.WriteLine("Value: " + value);
-        return Guid.TryParse(value, out supabaseUserId);
-    }
-
-    private IQueryable<NutritionProfile> MyProfiles(Guid supabaseUserId) =>
-        db.NutritionProfiles.Where(p => p.Owner.SupabaseUserId == supabaseUserId);
-
-    private static void ApplyTargets(
-        NutritionProfile profile,
-        NutritionProfileDto request)
-    {
-        profile.DailyCaloriesTarget = request.DailyCaloriesTarget;
-        profile.DailyProteinsTargetG = request.DailyProteinsTargetG;
-        profile.DailyFatsTargetG = request.DailyFatsTargetG;
-        profile.DailyCarbohydratesTargetG = request.DailyCarbohydratesTargetG;
-        profile.MealsPerDay = request.MealsPerDay;
-    }
-
-    private static NutritionProfileDto ToDto(NutritionProfile profile) =>
-        new(
-            profile.DailyCaloriesTarget,
-            profile.DailyProteinsTargetG,
-            profile.DailyFatsTargetG,
-            profile.DailyCarbohydratesTargetG,
-            profile.MealsPerDay);
 }
