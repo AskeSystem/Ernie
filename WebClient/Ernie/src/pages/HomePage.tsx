@@ -7,7 +7,7 @@ function HomePage() {
             <section className="home-hero">
 
                 <span className="page-label">
-                    GOOD FOOD. GOOD MOOD.
+                    I can't hear you, I have a banana in my ear
                 </span>
 
                 <h1>Welcome to Ernie!</h1>

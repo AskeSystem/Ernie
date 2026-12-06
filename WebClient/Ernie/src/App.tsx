@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { BrowserRouter, Routes, Route } from 'react-router-dom'
 
 import Navbar from './components/Navbar'
@@ -8,33 +9,59 @@ import RecipesPage from './pages/RecipesPage'
 import MealPlannerPage from './pages/MealPlannerPage'
 import ProfilePage from './pages/ProfilePage'
 
+import { mockRecipes } from './data/mockRecipes'
+import { mockFoods } from './data/mockFoods'
+import type { Recipe } from './types/Recipe'
+
 import './App.css'
 
 function App() {
-    return (
-        <BrowserRouter>
 
-            <Navbar />
+  const [recipes, setRecipes] =
+    useState<Recipe[]>(mockRecipes)
 
-            <Routes>
+  return (
+    <BrowserRouter>
 
-                <Route path="/" element={<HomePage />} />
+      <Navbar />
 
-                <Route path="/foods" element={<FoodsPage />} />
+      <Routes>
 
-                <Route path="/recipes" element={<RecipesPage />} />
+        <Route
+          path="/"
+          element={<HomePage />}
+        />
 
-                <Route
-                    path="/meal-planner"
-                    element={<MealPlannerPage />}
-                />
+        <Route
+          path="/foods"
+          element={<FoodsPage />}
+        />
 
-                <Route path="/profile" element={<ProfilePage />} />
+        <Route
+          path="/recipes"
+          element={
+            <RecipesPage
+              recipes={recipes}
+              setRecipes={setRecipes}
+              foods={mockFoods}
+            />
+          }
+        />
 
-            </Routes>
+        <Route
+          path="/meal-planner"
+          element={<MealPlannerPage />}
+        />
 
-        </BrowserRouter>
-    )
+        <Route
+          path="/profile"
+          element={<ProfilePage />}
+        />
+
+      </Routes>
+
+    </BrowserRouter>
+  )
 }
 
 export default App
