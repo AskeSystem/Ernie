@@ -1,0 +1,197 @@
+.profile-form {
+  max-width: 1000px;
+}
+
+.profile-section {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 28px;
+  margin-bottom: 24px;
+}
+
+.profile-section h2 {
+  color: var(--primary);
+  font-size: 24px;
+  margin: 0 0 10px;
+}
+
+.profile-description {
+  color: var(--text-muted);
+  font-size: 14px;
+  line-height: 1.6;
+  margin: 0 0 20px;
+}
+
+
+/* NUTRITIONAL TARGETS */
+
+.profile-target-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
+}
+
+.profile-target-grid .form-field {
+  margin-bottom: 0;
+}
+
+
+/* CHECKBOX OPTIONS */
+
+.profile-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.profile-option {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 18px;
+  background: var(--background);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  color: var(--primary);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.profile-option input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--primary);
+  cursor: pointer;
+}
+
+.profile-option:has(input:checked) {
+  background: var(--primary-light);
+  border-color: var(--orange);
+}
+
+.allergy-option input {
+  accent-color: var(--red);
+}
+
+.allergy-option:has(input:checked) {
+  background: #fff0f0;
+  border-color: var(--red);
+  color: var(--red);
+}
+
+.profile-note {
+  font-size: 13px;
+  color: var(--text-muted);
+  line-height: 1.6;
+  margin: 18px 0 0;
+}
+
+
+/* AVOIDED FOODS */
+
+.avoid-food-selector {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: end;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.avoid-food-selector .form-field {
+  margin-bottom: 0;
+}
+
+.avoid-food-selector button {
+  border: none;
+  border-radius: 10px;
+}
+
+.avoid-food-selector button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+
+/* MEAL TYPES */
+
+.meal-type-preview {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.meal-type-preview span {
+  background: var(--primary-light);
+  color: var(--primary);
+  border-radius: 20px;
+  padding: 8px 14px;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+
+/* DISCLAIMER */
+
+.profile-disclaimer {
+  color: var(--text-muted);
+  background: var(--primary-light);
+  border-radius: 12px;
+  padding: 16px;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+
+/* SUCCESS MESSAGE */
+
+.profile-success {
+  background: #e7f2e4;
+  color: #35613b;
+  border: 1px solid #b6d6b1;
+  border-radius: 10px;
+  padding: 15px;
+  font-weight: 700;
+}
+
+
+/* SAVE BUTTON */
+
+.profile-actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 24px;
+}
+
+.profile-actions button {
+  border: none;
+  min-width: 180px;
+}
+
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 600px) {
+
+  .profile-section {
+    padding: 20px;
+  }
+
+  .profile-section h2 {
+    font-size: 21px;
+  }
+
+  .profile-target-grid,
+  .avoid-food-selector {
+    grid-template-columns: 1fr;
+  }
+
+  .profile-options {
+    flex-direction: column;
+  }
+
+  .profile-actions button {
+    width: 100%;
+  }
+
+}
