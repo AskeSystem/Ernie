@@ -66,7 +66,7 @@ namespace Backend.Controllers
         [HttpPost]
         public async Task<ActionResult<ServingDto>> Create(ServingRequest request, CancellationToken ct)
         {
-            await using var transaction = await _db.Database.BeginTransactionAsync(IsolationLevel.Serializable, ct);
+            await using var transaction = await _db.Database.BeginTransactionAsync(IsolationLevel.RepeatableRead, ct);
             var serving = new Serving { UserId = CurrentUserId, ServingTime = DateTime.UtcNow };
             var error = await Apply(serving, request, ct);
             if (error is not null)
@@ -85,7 +85,7 @@ namespace Backend.Controllers
         [HttpPut("{id:long}")]
         public async Task<IActionResult> Update(long id, ServingRequest request, CancellationToken ct)
         {
-            await using var transaction = await _db.Database.BeginTransactionAsync(IsolationLevel.Serializable, ct);
+            await using var transaction = await _db.Database.BeginTransactionAsync(IsolationLevel.RepeatableRead, ct);
             var serving = await MyServings.SingleOrDefaultAsync(s => s.Id == id, ct);
             if (serving is null)
             {
@@ -137,7 +137,7 @@ namespace Backend.Controllers
                 return null;
             }
 
-            var recipe = await _db.Recipes.AsNoTracking().Include(r => r.Ingredients).ThenInclude(i => i.Food)
+            var recipe = await RecipeFields.ActiveRecipes(_db).AsNoTracking().Include(r => r.Ingredients).ThenInclude(i => i.Food)
                 .SingleOrDefaultAsync(r => r.OwnerId == CurrentUserId && r.Id == request.RecipeId, ct);
             if (recipe is null)
             {

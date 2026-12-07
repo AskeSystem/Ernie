@@ -74,7 +74,7 @@ namespace Backend.Controllers
         {
             var food = new Food { Name = request.Name.Trim() };
             _db.Foods.Add(food);
-            await using var transaction = await _db.Database.BeginTransactionAsync(IsolationLevel.Serializable, ct);
+            await using var transaction = await _db.Database.BeginTransactionAsync(IsolationLevel.ReadCommitted, ct);
             var error = await Apply(food, request, ct);
             if (error is not null)
             {
@@ -168,12 +168,12 @@ namespace Backend.Controllers
             }
 
             food.Name = request.Name.Trim();
-            food.ImageLink = request.ImageLink;
-            food.CategoryId = request.CategoryId;
-            food.ProteinsGPer100g = request.ProteinsGPer100g;
-            food.FatsGPer100g = request.FatsGPer100g;
-            food.CarbohydratesGPer100g = request.CarbohydratesGPer100g;
-            food.CaloriesKcalPer100g = request.CaloriesKcalPer100g;
+            food.ImageLink = request.ImageUrl;
+            food.CategoryId = request.Category;
+            food.ProteinsGPer100g = request.Protein;
+            food.FatsGPer100g = request.Fat;
+            food.CarbohydratesGPer100g = request.Carbohydrates;
+            food.CaloriesKcalPer100g = request.Calories;
 
             List<FoodAllergen> allergens = food.Id == 0 ? [] :
                 await _db.FoodAllergens.Where(a => a.FoodId == food.Id).ToListAsync(ct);
@@ -196,7 +196,7 @@ namespace Backend.Controllers
 
             List<FoodDiet> diets = food.Id == 0 ? [] :
                 await _db.FoodDiets.Where(d => d.FoodId == food.Id).ToListAsync(ct);
-            ReplaceLinks(_db.FoodDiets, diets, request.DietIds, d => d.DietId,
+            ReplaceLinks(_db.FoodDiets, diets, request.DietaryLabels, d => d.DietId,
                 id => new FoodDiet { Food = food, DietId = id });
             return null;
         }
@@ -206,17 +206,17 @@ namespace Backend.Controllers
 
     public sealed record FoodRequest(
         [Required, MaxLength(128)] string Name,
-        string? ImageLink,
-        [Range(1, short.MaxValue)] short CategoryId,
-        [Range(typeof(decimal), "0", "100")] [property: JsonRequired] decimal ProteinsGPer100g,
-        [Range(typeof(decimal), "0", "100")] [property: JsonRequired] decimal FatsGPer100g,
-        [Range(typeof(decimal), "0", "100")] [property: JsonRequired] decimal CarbohydratesGPer100g,
-        [Range(typeof(decimal), "0", "99999999.99")] [property: JsonRequired] decimal CaloriesKcalPer100g,
+        string? ImageUrl,
+        [Range(1, short.MaxValue)] short Category,
+        [Range(typeof(decimal), "0", "100")] [property: JsonRequired] decimal Protein,
+        [Range(typeof(decimal), "0", "100")] [property: JsonRequired] decimal Fat,
+        [Range(typeof(decimal), "0", "100")] [property: JsonRequired] decimal Carbohydrates,
+        [Range(typeof(decimal), "0", "99999999.99")] [property: JsonRequired] decimal Calories,
         [Required] List<FoodAllergenDto> Allergens,
-        [Required] List<int> DietIds);
+        [Required] List<int> DietaryLabels);
 
     public sealed record FoodDto(
-        long Id, string Name, string? ImageLink, short CategoryId,
-        decimal ProteinsGPer100g, decimal FatsGPer100g, decimal CarbohydratesGPer100g,
-        decimal CaloriesKcalPer100g, List<FoodAllergenDto> Allergens, List<int> DietIds);
+        long Id, string Name, string? ImageUrl, short Category,
+        decimal Protein, decimal Fat, decimal Carbohydrates,
+        decimal Calories, List<FoodAllergenDto> Allergens, List<int> DietaryLabels);
 }

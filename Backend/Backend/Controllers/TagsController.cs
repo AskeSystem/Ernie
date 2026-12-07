@@ -59,19 +59,19 @@ namespace Backend.Controllers
         public async Task<ActionResult<NamedItem<int>>> Create(CreateTagRequest request, CancellationToken ct)
         {
             await using var tx = await _db.Database.BeginTransactionAsync(IsolationLevel.Serializable, ct);
-            if (!await _db.Recipes.AnyAsync(r => r.Id == request.RecipeId && r.OwnerId == CurrentUserId, ct))
+            if (!await RecipeFields.ActiveRecipes(_db).AnyAsync(r => r.Id == request.RecipeId && r.OwnerId == CurrentUserId, ct))
             {
                 return NotFound("Recipe not found.");
             }
 
             var name = request.Name.Trim();
-            var folded = name.ToLowerInvariant();
-            if (await MyTags.AnyAsync(t => t.Name.ToLower() == folded, ct))
+            var matches = TagNames.Matching(_db, name);
+            if (await matches.AnyAsync(t => MyLinks.Any(link => link.TagId == t.Id), ct))
             {
                 return Conflict("That tag already exists in your collection.");
             }
 
-            var tag = await _db.Tags.SingleOrDefaultAsync(t => t.Name == name, ct) ?? new Tag { Name = name };
+            var tag = await matches.OrderBy(t => t.Id).FirstOrDefaultAsync(ct) ?? new Tag { Name = name };
             _db.RecipeTags.Add(new RecipeTag { RecipeId = request.RecipeId, Tag = tag });
             await _db.SaveChangesAsync(ct);
             await tx.CommitAsync(ct);
@@ -95,18 +95,23 @@ namespace Backend.Controllers
                 return Ok(new NamedItem<int>(tag.Id, tag.Name));
             }
 
-            var folded = name.ToLowerInvariant();
-            if (await MyTags.AnyAsync(t => t.Id != id && t.Name.ToLower() == folded, ct))
+            var matches = TagNames.Matching(_db, name);
+            if (await matches.AnyAsync(t => t.Id != id && MyLinks.Any(link => link.TagId == t.Id), ct))
             {
                 return Conflict("That tag already exists in your collection.");
             }
 
             // The current schema shares name rows. Move only this user's links when the old or new name is shared.
-            var target = await _db.Tags.SingleOrDefaultAsync(t => t.Name == name, ct);
+            // Prefer an existing variant over this row if legacy data contains both spellings.
+            var target = await matches.OrderBy(t => t.Id == id).ThenBy(t => t.Id).FirstOrDefaultAsync(ct);
             var shared = await _db.RecipeTags.AnyAsync(t => t.TagId == id && t.Recipe.OwnerId != CurrentUserId, ct);
-            if (target is null && !shared)
+            if (target?.Id == id || (target is null && !shared))
             {
-                tag.Name = name;
+                // A shared tag keeps its spelling for the other owners.
+                if (!shared)
+                {
+                    tag.Name = name;
+                }
                 target = tag;
             }
             else
@@ -139,6 +144,26 @@ namespace Backend.Controllers
             await _db.Tags.Where(t => t.Id == id && !_db.RecipeTags.Any(link => link.TagId == id)).ExecuteDeleteAsync(ct);
             await tx.CommitAsync(ct);
             return NoContent();
+        }
+    }
+
+    internal static class TagNames
+    {
+        public static IQueryable<Tag> Matching(ApplicationDbContext db, string name)
+        {
+            // PostgreSQL folds the parameter and the stored name using the same rules.
+            return db.Tags.FromSqlInterpolated(
+                $"SELECT * FROM public.tags WHERE lower(name) = lower({name})");
+        }
+
+        public static IQueryable<string> DistinctInputs(ApplicationDbContext db, string[] names)
+        {
+            // Keep the first submitted spelling for each database-folded name, including new tags.
+            return db.Database.SqlQuery<string>($"""
+                SELECT DISTINCT ON (lower(n.name)) n.name AS "Value"
+                FROM unnest({names}::text[]) WITH ORDINALITY AS n(name, pos)
+                ORDER BY lower(n.name), n.pos
+                """);
         }
     }
 

@@ -45,19 +45,30 @@ namespace Backend.Controllers
         // POST: /api/auth/logout
         [Authorize]
         [HttpPost("logout")]
-        public Task<IActionResult> Logout(CancellationToken ct)
+        public async Task<IActionResult> Logout(CancellationToken ct)
         {
+            var values = Request.Headers.Authorization;
+            if (values.Count != 1 ||
+                !AuthenticationHeaderValue.TryParse(values[0], out var authorization) ||
+                !string.Equals(authorization.Scheme, "Bearer", StringComparison.OrdinalIgnoreCase) ||
+                string.IsNullOrWhiteSpace(authorization.Parameter) ||
+                authorization.Parameter.Any(c => char.IsWhiteSpace(c) || c == ','))
+            {
+                return Challenge();
+            }
+
             var request = new HttpRequestMessage(HttpMethod.Post, "logout?scope=local");
-            request.Headers.Authorization = AuthenticationHeaderValue.Parse(Request.Headers.Authorization.ToString());
-            return Forward(request, ct);
+            request.Headers.Authorization = authorization;
+            return await Forward(request, ct);
         }
 
         private async Task<IActionResult> Forward(HttpRequestMessage request, CancellationToken ct)
         {
             using (request)
-            using (var client = _clients.CreateClient("SupabaseAuth"))
-            using (var response = await client.SendAsync(request, ct))
             {
+                var client = _clients.CreateClient("SupabaseAuth");
+                using var response = await client.SendAsync(request, ct);
+
                 if (response.StatusCode == System.Net.HttpStatusCode.NoContent)
                 {
                     return NoContent();

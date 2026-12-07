@@ -1,5 +1,6 @@
 using System.ComponentModel.DataAnnotations;
 using System.Data;
+using System.Text.Json;
 using Backend.DTO;
 using Backend.Data;
 using Backend.Models;
@@ -12,10 +13,14 @@ namespace Backend.Controllers
     public sealed class RecipesController : CurrentUserController
     {
         private readonly ApplicationDbContext _db;
+        private readonly bool _hasDescription;
+        private readonly bool _hasPreparationTime;
 
         public RecipesController(ApplicationDbContext db) : base(db)
         {
             _db = db;
+            _hasDescription = RecipeFields.IsMapped<string>(db, RecipeFields.Description);
+            _hasPreparationTime = RecipeFields.IsMapped<int?>(db, RecipeFields.PreparationTime);
         }
 
         // GET: /api/recipes
@@ -48,19 +53,25 @@ namespace Backend.Controllers
             }
 
             await using var transaction = await _db.Database.BeginTransactionAsync(IsolationLevel.Serializable, ct);
-            if (!await OwnsTags(request.TagIds, ct))
+            if (HasUnsupportedDetails(request))
             {
-                return BadRequest("Unknown tag in this collection.");
+                return DetailsUnavailable();
             }
 
             var recipe = new Recipe
             {
                 Name = request.Name.Trim(),
-                PreparationSteps = request.PreparationSteps,
+                PreparationSteps = request.Instructions,
                 OwnerId = CurrentUserId
             };
             _db.Recipes.Add(recipe);
-            Apply(recipe, request, []);
+            var tagError = await ApplyTags(recipe, [], request.Tags, ct);
+            if (tagError is not null)
+            {
+                return BadRequest(tagError);
+            }
+
+            Apply(recipe, request);
             await _db.SaveChangesAsync(ct);
             var dto = (await Read(MyRecipes.Where(r => r.Id == recipe.Id), null, ct)).Single();
             await transaction.CommitAsync(ct);
@@ -83,14 +94,21 @@ namespace Backend.Controllers
                 return NotFound();
             }
 
-            var tags = await _db.RecipeTags.Where(t => t.RecipeId == id).ToListAsync(ct);
-            if (!await OwnsTags(request.TagIds, ct))
+            if (HasUnsupportedDetails(request))
             {
-                return BadRequest("Unknown tag in this collection.");
+                return DetailsUnavailable();
             }
 
-            var removed = tags.Select(t => t.TagId).Except(request.TagIds).ToArray();
-            Apply(recipe, request, tags);
+            var tags = await _db.RecipeTags.Where(t => t.RecipeId == id).ToListAsync(ct);
+            var tagError = await ApplyTags(recipe, tags, request.Tags, ct);
+            if (tagError is not null)
+            {
+                return BadRequest(tagError);
+            }
+
+            var removed = tags.Where(link => _db.Entry(link).State == EntityState.Deleted)
+                .Select(link => link.TagId).ToArray();
+            Apply(recipe, request);
             await _db.SaveChangesAsync(ct);
             await DeleteUnused(removed, ct);
             await transaction.CommitAsync(ct);
@@ -108,13 +126,23 @@ namespace Backend.Controllers
                 return NotFound();
             }
 
-            if (await _db.Servings.AnyAsync(m => m.RecipeId == id, ct))
+            var links = await _db.RecipeTags.Where(t => t.RecipeId == id).ToListAsync(ct);
+            var removed = links.Select(t => t.TagId).ToArray();
+            if (await _db.Servings.AnyAsync(s => s.RecipeId == id, ct))
             {
-                return Conflict("A saved serving still references this recipe.");
+                if (!RecipeFields.IsMapped<DateTime?>(_db, RecipeFields.ArchivedAt))
+                {
+                    return Conflict("A saved serving still references this recipe. This backend has no archive field.");
+                }
+
+                _db.Entry(recipe).Property<DateTime?>(RecipeFields.ArchivedAt).CurrentValue = DateTime.UtcNow;
+                _db.RecipeTags.RemoveRange(links);
+            }
+            else
+            {
+                _db.Recipes.Remove(recipe);
             }
 
-            var removed = await _db.RecipeTags.Where(t => t.RecipeId == id).Select(t => t.TagId).ToArrayAsync(ct);
-            _db.Recipes.Remove(recipe);
             await _db.SaveChangesAsync(ct);
             await DeleteUnused(removed, ct);
             await tx.CommitAsync(ct);
@@ -125,7 +153,7 @@ namespace Backend.Controllers
         {
             get
             {
-                return _db.Recipes.Where(r => r.OwnerId == CurrentUserId);
+                return RecipeFields.ActiveRecipes(_db).Where(r => r.OwnerId == CurrentUserId);
             }
         }
 
@@ -138,25 +166,113 @@ namespace Backend.Controllers
             }
         }
 
-        private async Task<bool> OwnsTags(List<int> ids, CancellationToken ct)
+        // A JSON number reuses one of the caller's tag IDs. A string reuses or creates a tag by name.
+        private async Task<string?> ApplyTags(Recipe recipe, List<RecipeTag> current, List<JsonElement> tags, CancellationToken ct)
         {
-            var requestedCount = ids.Distinct().Count();
-            var ownedCount = await VisibleTags.CountAsync(tag => ids.Contains(tag.Id), ct);
-            return ownedCount == requestedCount;
+            var ids = new HashSet<int>();
+            var names = new List<string>();
+            foreach (var tag in tags)
+            {
+                if (tag.ValueKind == JsonValueKind.Number && tag.TryGetInt32(out var id) && id > 0)
+                {
+                    ids.Add(id);
+                }
+                else if (tag.ValueKind == JsonValueKind.String)
+                {
+                    var name = tag.GetString()!.Trim();
+                    if (name.Length is 0 or > 128 || name.Contains('\0'))
+                    {
+                        return "Tag names must contain 1 to 128 characters.";
+                    }
+                    names.Add(name);
+                }
+                else
+                {
+                    return "Each tag must be a name or a positive tag ID.";
+                }
+            }
+
+            var requestedIds = ids.ToArray();
+            if (requestedIds.Length > 0)
+            {
+                var ownedCount = await VisibleTags.CountAsync(t => requestedIds.Contains(t.Id), ct);
+                if (ownedCount != requestedIds.Length)
+                {
+                    return "Unknown tag in this collection.";
+                }
+            }
+
+            if (names.Count > 0)
+            {
+                var matches = await TagNames.DistinctInputs(_db, names.ToArray())
+                    .Select(name => new
+                    {
+                        Name = name,
+                        TagId = _db.Tags.Where(t => t.Name.ToLower() == name.ToLower())
+                            .OrderByDescending(t => requestedIds.Contains(t.Id))
+                            .ThenByDescending(t => _db.RecipeTags.Any(link =>
+                                link.TagId == t.Id && link.Recipe.OwnerId == CurrentUserId))
+                            .ThenBy(t => t.Id)
+                            .Select(t => (int?)t.Id)
+                            .FirstOrDefault()
+                    })
+                    .ToListAsync(ct);
+
+                foreach (var match in matches)
+                {
+                    if (match.TagId.HasValue)
+                    {
+                        ids.Add(match.TagId.Value);
+                    }
+                    else
+                    {
+                        _db.RecipeTags.Add(new RecipeTag { Recipe = recipe, Tag = new Tag { Name = match.Name } });
+                    }
+                }
+            }
+
+            ReplaceLinks(_db.RecipeTags, current, ids, link => link.TagId,
+                id => new RecipeTag { Recipe = recipe, TagId = id });
+            return null;
         }
 
         private async Task DeleteUnused(int[] ids, CancellationToken ct)
         {
+            if (ids.Length == 0)
+            {
+                return;
+            }
+
             await _db.Tags.Where(t => ids.Contains(t.Id)
                 && !_db.RecipeTags.Any(link => link.TagId == t.Id)).ExecuteDeleteAsync(ct);
         }
 
-        private void Apply(Recipe recipe, RecipeRequest request, List<RecipeTag> tags)
+        private bool HasUnsupportedDetails(RecipeRequest request)
+        {
+            return (!_hasDescription && request.Description is not null) ||
+                   (!_hasPreparationTime && request.PreparationTime.HasValue);
+        }
+
+        private ObjectResult DetailsUnavailable()
+        {
+            return Problem(statusCode: StatusCodes.Status501NotImplemented,
+                title: "Storage for the supplied recipe details is not available.");
+        }
+
+        private void Apply(Recipe recipe, RecipeRequest request)
         {
             recipe.Name = request.Name.Trim();
-            recipe.ImageLink = request.ImageLink;
-            recipe.PreparationSteps = request.PreparationSteps;
-            recipe.NumberPortions = request.NumberPortions;
+            recipe.ImageLink = request.ImageUrl;
+            if (_hasDescription)
+            {
+                _db.Entry(recipe).Property<string?>(RecipeFields.Description).CurrentValue = request.Description;
+            }
+            if (_hasPreparationTime)
+            {
+                _db.Entry(recipe).Property<int?>(RecipeFields.PreparationTime).CurrentValue = request.PreparationTime;
+            }
+            recipe.PreparationSteps = request.Instructions;
+            recipe.NumberPortions = request.Servings;
 
             // Reuse positions so swapping two foods keeps the unique (recipe, order) key valid.
             var previous = recipe.Ingredients.ToDictionary(i => i.IngredientOrder);
@@ -173,8 +289,6 @@ namespace Backend.Controllers
             }
 
             _db.Ingredients.RemoveRange(previous.Values);
-            ReplaceLinks(_db.RecipeTags, tags, request.TagIds, t => t.TagId,
-                id => new RecipeTag { Recipe = recipe, TagId = id });
         }
 
         private async Task<List<RecipeDto>> Read(IQueryable<Recipe> query, int? tagId, CancellationToken ct)
@@ -184,7 +298,9 @@ namespace Backend.Controllers
                 query = query.Where(r => _db.RecipeTags.Any(t => t.RecipeId == r.Id && t.TagId == tagId));
             }
 
-            var recipes = await query.AsNoTracking().OrderBy(r => r.Name).ThenBy(r => r.Id)
+            // Tracking retains mapped shadow-property values when the project provides those fields.
+            query = _hasDescription || _hasPreparationTime ? query.AsTracking() : query.AsNoTracking();
+            var recipes = await query.OrderBy(r => r.Name).ThenBy(r => r.Id)
                 .Include(r => r.Ingredients).ThenInclude(i => i.Food).ToListAsync(ct);
             if (recipes.Count == 0)
             {
@@ -233,7 +349,9 @@ namespace Backend.Controllers
                     recipe.Id, recipe.Name, recipe.ImageLink, recipe.PreparationSteps, recipe.NumberPortions,
                     ingredients, tags[recipe.Id].Select(t => t.TagId).ToList(), total, perPortion,
                     foods.SelectMany(f => allergens[f]).Distinct().Order().ToList(),
-                    commonDiets.Order().ToList()));
+                    commonDiets.Order().ToList(),
+                    _hasDescription ? _db.Entry(recipe).Property<string?>(RecipeFields.Description).CurrentValue : null,
+                    _hasPreparationTime ? _db.Entry(recipe).Property<int?>(RecipeFields.PreparationTime).CurrentValue : null));
             }
 
             return result;
@@ -245,16 +363,18 @@ namespace Backend.Controllers
 
     public sealed record RecipeRequest(
         [Required, MaxLength(128)] string Name,
-        string? ImageLink,
-        [Required] string PreparationSteps,
-        [Range(1, int.MaxValue)] int NumberPortions,
+        string? ImageUrl,
+        [Required] string Instructions,
+        [Range(1, int.MaxValue)] int Servings,
         [Required, MinLength(1)] List<IngredientRequest> Ingredients,
-        [Required] List<int> TagIds);
+        [Required] List<JsonElement> Tags,
+        string? Description = null,
+        [Range(0, int.MaxValue)] int? PreparationTime = null);
 
     public sealed record IngredientDto(long FoodId, string FoodName, decimal QuantityG);
-    public sealed record RecipeDto(long Id, string Name, string? ImageLink, string PreparationSteps,
-        int NumberPortions, List<IngredientDto> Ingredients, List<int> TagIds, Nutrients TotalNutrition, Nutrients PerPortionNutrition,
-        List<int> AllergenIds, List<int> DietIds);
+    public sealed record RecipeDto(long Id, string Name, string? ImageUrl, string Instructions,
+        int Servings, List<IngredientDto> Ingredients, List<int> Tags, Nutrients TotalNutrition, Nutrients PerPortionNutrition,
+        List<int> AllergenIds, List<int> DietaryLabels, string? Description, int? PreparationTime);
 
     public readonly record struct Nutrients(decimal CaloriesKcal, decimal ProteinsG, decimal FatsG, decimal CarbohydratesG)
     {
@@ -271,6 +391,28 @@ namespace Backend.Controllers
         public static Nutrients operator *(Nutrients n, decimal scale)
         {
             return new(n.CaloriesKcal * scale, n.ProteinsG * scale, n.FatsG * scale, n.CarbohydratesG * scale);
+        }
+    }
+
+    // Supported for either CLR or shadow properties without changing the project's EF model here.
+    internal static class RecipeFields
+    {
+        public const string Description = "Description";
+        public const string PreparationTime = "PreparationTime";
+        public const string ArchivedAt = "ArchivedAt";
+
+        public static bool IsMapped<T>(ApplicationDbContext db, string name)
+        {
+            return db.Model.FindEntityType(typeof(Recipe))?.FindProperty(name)?.ClrType == typeof(T);
+        }
+
+        public static IQueryable<Recipe> ActiveRecipes(ApplicationDbContext db)
+        {
+            if (IsMapped<DateTime?>(db, ArchivedAt))
+            {
+                return db.Recipes.Where(r => EF.Property<DateTime?>(r, ArchivedAt) == null);
+            }
+            return db.Recipes;
         }
     }
 

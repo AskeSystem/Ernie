@@ -1,5 +1,6 @@
 using System.ComponentModel.DataAnnotations;
 using Backend.Data;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 
@@ -27,6 +28,7 @@ namespace Backend.Controllers
             return new NamedItem<TKey>(id, name);
         }
 
+        [HttpGet]
         public virtual async Task<List<NamedItem<TKey>>> List(CancellationToken ct)
         {
             return await _db.Set<TEntity>()
@@ -37,6 +39,7 @@ namespace Backend.Controllers
                 .ToListAsync(ct);
         }
 
+        [HttpGet("{id}")]
         public virtual async Task<ActionResult<NamedItem<TKey>>> Get(TKey id, CancellationToken ct)
         {
             var item = await _db.Set<TEntity>().FindAsync([id], ct);
@@ -48,6 +51,8 @@ namespace Backend.Controllers
             return Ok(ToDto(item));
         }
 
+        [Authorize(Roles = CatalogRoles)]
+        [HttpPost]
         public virtual async Task<ActionResult<NamedItem<TKey>>> Create(NameRequest request, CancellationToken ct)
         {
             var name = request.Name.Trim();
@@ -63,6 +68,8 @@ namespace Backend.Controllers
             return CreatedAtAction(nameof(Get), new { dto.Id }, dto);
         }
 
+        [Authorize(Roles = CatalogRoles)]
+        [HttpPut("{id}")]
         public virtual async Task<IActionResult> Update(TKey id, NameRequest request, CancellationToken ct)
         {
             var name = request.Name.Trim();
@@ -82,6 +89,8 @@ namespace Backend.Controllers
             return NoContent();
         }
 
+        [Authorize(Roles = CatalogRoles)]
+        [HttpDelete("{id}")]
         public virtual async Task<IActionResult> Delete(TKey id, CancellationToken ct)
         {
             var item = await _db.Set<TEntity>().FindAsync([id], ct);

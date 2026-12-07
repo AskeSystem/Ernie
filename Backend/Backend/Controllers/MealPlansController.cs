@@ -62,6 +62,24 @@ namespace Backend.Controllers
             return Dispatch(p => p.Save(CurrentUserId, date, request, ct));
         }
 
+        // DELETE: /api/meal-plans/{date}
+        [HttpDelete("{date}")]
+        public async Task<IActionResult> Delete(DateOnly date, CancellationToken ct)
+        {
+            if (_planner is null)
+            {
+                return Problem(statusCode: StatusCodes.Status501NotImplemented,
+                    title: "Meal plan storage is not available in this backend.");
+            }
+
+            var deleted = await _planner.Delete(CurrentUserId, date, ct);
+            if (!deleted)
+            {
+                return NotFound();
+            }
+            return NoContent();
+        }
+
         private async Task<ActionResult<T>> Dispatch<T>(Func<IMealPlanActions, Task<ActionResult<T>>> action)
         {
             if (_planner is null)
@@ -84,6 +102,8 @@ namespace Backend.Controllers
         Task<ActionResult<List<MealAlternative>>> Alternatives(int ownerId, string mealType, CancellationToken ct);
         Task<ActionResult<PlanDto>> Preview(int ownerId, DateOnly date, PlanRequest request, CancellationToken ct);
         Task<ActionResult<PlanDto>> Save(int ownerId, DateOnly date, PlanRequest request, CancellationToken ct);
+        // Delete only the saved plan for (ownerId, date). Return false when no such plan exists.
+        Task<bool> Delete(int ownerId, DateOnly date, CancellationToken ct);
     }
 
     public sealed record MealChoice(long RecipeId, [Range(typeof(decimal), "0.001", "9999999.999")] decimal Portions);
