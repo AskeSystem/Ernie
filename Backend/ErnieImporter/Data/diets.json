@@ -1,0 +1,14 @@
+[
+  {
+    "name": "Vegetarian",
+    "foods": []
+  },
+  {
+    "name": "Vegan",
+    "foods": []
+  },
+  {
+    "name": "Pescatarian",
+    "foods": []
+  }
+]

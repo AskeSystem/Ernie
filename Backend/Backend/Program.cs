@@ -44,12 +44,23 @@ builder.Services.AddHttpClient("SupabaseAuth", client =>
     client.DefaultRequestHeaders.Add("apikey", publishableKey);
 });
 
+builder.Services.AddOpenApi();
+
 var app = builder.Build();
 
 if (!app.Environment.IsDevelopment())
 {
     app.UseExceptionHandler("/Home/Error");
     app.UseHsts();
+}
+else
+{
+    app.MapOpenApi();
+
+    app.UseSwaggerUI(options =>
+    {
+        options.SwaggerEndpoint("/openapi/v1.json", "Ernie API v1");
+    });
 }
 
 app.UseHttpsRedirection();

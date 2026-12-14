@@ -46,6 +46,11 @@ public class ApplicationDbContext : DbContext
                 .HasColumnName("login")
                 .HasMaxLength(128)
                 .IsRequired();
+            
+            entity.Property(x => x.Role)
+                .HasColumnName("role")
+                .HasMaxLength(128)
+                .IsRequired();
 
             entity.Property(x => x.SupabaseUserId)
                 .HasColumnName("supabase_user_id")

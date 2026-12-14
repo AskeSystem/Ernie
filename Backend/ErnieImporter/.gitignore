@@ -1,0 +1,10 @@
+**/bin/
+**/obj/
+.idea/
+.vs/
+*.user
+review.json
+.env
+Data/users.json
+Data/users.*.private.json
+/ErnieImporter.csproj
