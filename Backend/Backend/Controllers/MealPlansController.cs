@@ -1,5 +1,7 @@
 using System.ComponentModel.DataAnnotations;
 using Backend.Data;
+using Backend.Services.MealPlanning;
+using Microsoft.AspNetCore.Mvc.ModelBinding;
 using Microsoft.AspNetCore.Mvc;
 
 namespace Backend.Controllers
@@ -30,9 +32,25 @@ namespace Backend.Controllers
 
         // POST: /api/meal-plans/{date}/generate
         [HttpPost("{date}/generate")]
-        public Task<ActionResult<PlanDto>> Generate(DateOnly date, CancellationToken ct)
+        public async Task<ActionResult<GeneratedMealPlan>> Generate(
+            DateOnly date,
+            CancellationToken ct,
+            [FromBody(EmptyBodyBehavior = EmptyBodyBehavior.Allow)] GenerateMealPlanRequest? request = null)
         {
-            return Dispatch(p => p.Generate(CurrentUserId, date, ct));
+            if (request is not null)
+            {
+                return MealPlanningService.GenerateMealPlan(
+                    date, request.Profile, request.Recipes, request.Foods, ct: ct);
+            }
+
+            // Preserve the original bodyless call for projects with a registered planner.
+            if (_planner is null)
+            {
+                return BadRequest("Provide profile, recipes and foods in the request body.");
+            }
+
+            var result = await _planner.Generate(CurrentUserId, date, ct);
+            return result.Result ?? Ok(result.Value);
         }
 
         // GET: /api/meal-plans/alternatives
@@ -93,7 +111,7 @@ namespace Backend.Controllers
         }
     }
 
-    // HTTP contract for the planner. The current backend has servings, but has no planner or saved-plan store.
+    // Optional server-side planner and saved-plan store.
     public interface IMealPlanActions
     {
         Task<ActionResult<List<SavedPlan>>> List(int ownerId, CancellationToken ct);
