@@ -1,0 +1,22 @@
+[
+  {
+    "login": "admin@ernierecipe.com",
+    "supabaseUserId": "2a4c038e-0e96-4f6e-9d2b-05dcabb4e07b",
+    "role": "Admin",
+    "nutritionProfile": {
+      "dailyCaloriesTarget": 2200,
+      "dailyProteinsTargetG": 130,
+      "dailyFatsTargetG": 80,
+      "dailyCarbohydratesTargetG": 240,
+      "mealsPerDay": 3
+    },
+    "allergens": ["Peanuts", "Milk"],
+    "diets": ["Vegetarian"],
+    "avoidedFoods": [
+      {
+        "food": "Hummus, commercial",
+        "category": "Legumes and Legume Products"
+      }
+    ]
+  }
+]
