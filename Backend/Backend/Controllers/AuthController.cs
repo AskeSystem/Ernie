@@ -1,5 +1,6 @@
 using System.ComponentModel.DataAnnotations;
 using System.Net.Http.Json;
+using Backend.Data;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
@@ -7,7 +8,7 @@ namespace Backend.Controllers;
 
 public sealed class LoginRequest
 {
-    [Required, EmailAddress]
+    [Required, EmailAddress, MaxLength(128)]
     public required string Email { get; init; }
 
     [Required]
@@ -16,7 +17,7 @@ public sealed class LoginRequest
 
 [ApiController]
 [Route("api/auth")]
-public sealed class AuthController(IHttpClientFactory clients) : ControllerBase
+public sealed class AuthController(IHttpClientFactory clients, ApplicationDbContext database) : ControllerBase
 {
     [AllowAnonymous]
     [HttpPost("login")]
@@ -32,13 +33,6 @@ public sealed class AuthController(IHttpClientFactory clients) : ControllerBase
             new { email = request.Email, password = request.Password },
             cancellationToken);
 
-        var body = await response.Content.ReadAsStringAsync(cancellationToken);
-
-        return new ContentResult
-        {
-            StatusCode = (int)response.StatusCode,
-            ContentType = response.Content.Headers.ContentType?.ToString(),
-            Content = body
-        };
+        return await SupabaseResponse.ReadAsync(response, database, cancellationToken);
     }
 }

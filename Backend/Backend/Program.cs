@@ -44,12 +44,23 @@ builder.Services.AddHttpClient("SupabaseAuth", client =>
     client.DefaultRequestHeaders.Add("apikey", publishableKey);
 });
 
+builder.Services.AddOpenApi();
+
 var app = builder.Build();
 
 if (!app.Environment.IsDevelopment())
 {
     app.UseExceptionHandler("/Home/Error");
     app.UseHsts();
+}
+else
+{
+    app.MapOpenApi();
+
+    app.UseSwaggerUI(options =>
+    {
+        options.SwaggerEndpoint("/openapi/v1.json", "Ernie API v1");
+    });
 }
 
 app.UseHttpsRedirection();
@@ -64,9 +75,15 @@ app.MapControllerRoute(
         pattern: "{controller=Home}/{action=Index}/{id?}")
     .WithStaticAssets();
 
-app.MapGet("/api/me", (ClaimsPrincipal user) =>
+app.MapGet("/api/me", async (ClaimsPrincipal user, ApplicationDbContext db, CancellationToken ct) =>
 {
-    return Results.Ok(new { userId = user.FindFirstValue("sub") });
+    var account = await ApplicationUsers.ResolveAsync(db, user, ct);
+    if (account is null)
+    {
+        return Results.Forbid();
+    }
+
+    return Results.Ok(new { userId = account.SupabaseUserId, email = account.Login, role = account.Role });
 }).RequireAuthorization();
 
 app.Run();

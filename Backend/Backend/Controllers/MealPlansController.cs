@@ -124,7 +124,7 @@ namespace Backend.Controllers
         Task<bool> Delete(int ownerId, DateOnly date, CancellationToken ct);
     }
 
-    public sealed record MealChoice(long RecipeId, [Range(typeof(decimal), "0.001", "9999999.999")] decimal Portions);
+    public sealed record MealChoice(long RecipeId, [Range(typeof(decimal), "0.001", "9999999.999", ParseLimitsInInvariantCulture = true)] decimal Portions);
     public sealed record PlanRequest([Required, MinLength(1)] List<MealChoice> Meals, Guid? Version = null) : IValidatableObject
     {
         public IEnumerable<ValidationResult> Validate(ValidationContext validationContext)

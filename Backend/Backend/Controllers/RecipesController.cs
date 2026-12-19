@@ -359,7 +359,7 @@ namespace Backend.Controllers
     }
 
     public sealed record IngredientRequest(
-        long FoodId, [Range(typeof(decimal), "0.001", "999999999.999")] decimal QuantityG);
+        long FoodId, [Range(typeof(decimal), "0.001", "999999999.999", ParseLimitsInInvariantCulture = true)] decimal QuantityG);
 
     public sealed record RecipeRequest(
         [Required, MaxLength(128)] string Name,

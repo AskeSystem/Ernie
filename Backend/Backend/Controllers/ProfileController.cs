@@ -26,7 +26,7 @@ namespace Backend.Controllers
 
             if (profile is null)
             {
-                return NotFound();
+                return Ok(new NutritionProfileDto(0, 0, 0, 0, 3));
             }
 
             return Ok(ToDto(profile));
@@ -34,48 +34,42 @@ namespace Backend.Controllers
 
         // POST: /api/profile
         [HttpPost]
-        public async Task<ActionResult<NutritionProfileDto>> Create(NutritionProfileDto request, CancellationToken ct)
+        public Task<ActionResult<NutritionProfileDto>> Create(NutritionProfileDto request, CancellationToken ct)
         {
-            if (request.MealsPerDay == 0)
-            {
-                return BadRequest("Meals per day must be positive.");
-            }
-
-            if (await _db.NutritionProfiles.AnyAsync(p => p.OwnerId == CurrentUserId, ct))
-            {
-                return Conflict("A nutrition profile already exists.");
-            }
-
-            var profile = new NutritionProfile { OwnerId = CurrentUserId };
-            ApplyTargets(profile, request);
-            _db.NutritionProfiles.Add(profile);
-            await _db.SaveChangesAsync(ct);
-            return CreatedAtAction(nameof(Get), ToDto(profile));
+            return Save(request, createOnly: true, ct);
         }
 
         // PUT: /api/profile
         [HttpPut]
-        public async Task<ActionResult<NutritionProfileDto>> Update(
-            [FromBody] NutritionProfileDto request,
-            CancellationToken ct)
+        public Task<ActionResult<NutritionProfileDto>> Update(NutritionProfileDto request, CancellationToken ct)
         {
-            var profile = await _db.NutritionProfiles.Where(p => p.OwnerId == CurrentUserId)
-                .SingleOrDefaultAsync(ct);
+            return Save(request, createOnly: false, ct);
+        }
 
-            if (profile is null)
-            {
-                return NotFound();
-            }
-
+        private async Task<ActionResult<NutritionProfileDto>> Save(
+            NutritionProfileDto request, bool createOnly, CancellationToken ct)
+        {
             if (request.MealsPerDay == 0)
             {
                 return BadRequest("Meals per day must be positive.");
             }
 
+            var profile = await _db.NutritionProfiles.SingleOrDefaultAsync(p => p.OwnerId == CurrentUserId, ct);
+            var isNew = profile is null;
+            if (profile is null)
+            {
+                profile = new NutritionProfile { OwnerId = CurrentUserId };
+                _db.NutritionProfiles.Add(profile);
+            }
+            else if (createOnly)
+            {
+                return Conflict("A nutrition profile already exists.");
+            }
+
             ApplyTargets(profile, request);
             await _db.SaveChangesAsync(ct);
 
-            return Ok(ToDto(profile));
+            return isNew ? CreatedAtAction(nameof(Get), ToDto(profile)) : Ok(ToDto(profile));
         }
 
         private static void ApplyTargets(
@@ -92,11 +86,11 @@ namespace Backend.Controllers
         private static NutritionProfileDto ToDto(NutritionProfile profile)
         {
             return new(
-                profile.DailyCaloriesTarget,
-                profile.DailyProteinsTargetG,
-                profile.DailyFatsTargetG,
-                profile.DailyCarbohydratesTargetG,
+                profile.DailyCaloriesTarget ?? 0,
+                profile.DailyProteinsTargetG ?? 0,
+                profile.DailyFatsTargetG ?? 0,
+                profile.DailyCarbohydratesTargetG ?? 0,
                 profile.MealsPerDay);
-        }
+            }
     }
 }

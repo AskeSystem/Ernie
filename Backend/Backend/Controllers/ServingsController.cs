@@ -162,7 +162,7 @@ namespace Backend.Controllers
 
     public sealed record ServingRequest(
         long RecipeId,
-        [Range(typeof(decimal), "0.001", "9999999.999")] decimal PortionsConsumed,
+        [Range(typeof(decimal), "0.001", "9999999.999", ParseLimitsInInvariantCulture = true)] decimal PortionsConsumed,
         DateTimeOffset? ServingTime = null,
         [Range(1, short.MaxValue)] short ServingOrder = 1);
 

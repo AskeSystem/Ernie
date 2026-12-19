@@ -211,7 +211,7 @@ namespace Backend.Controllers
         [Range(typeof(decimal), "0", "100")] [property: JsonRequired] decimal Protein,
         [Range(typeof(decimal), "0", "100")] [property: JsonRequired] decimal Fat,
         [Range(typeof(decimal), "0", "100")] [property: JsonRequired] decimal Carbohydrates,
-        [Range(typeof(decimal), "0", "99999999.99")] [property: JsonRequired] decimal Calories,
+        [Range(typeof(decimal), "0", "99999999.99", ParseLimitsInInvariantCulture = true)] [property: JsonRequired] decimal Calories,
         [Required] List<FoodAllergenDto> Allergens,
         [Required] List<int> DietaryLabels);
 

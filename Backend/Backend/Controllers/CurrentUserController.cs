@@ -1,7 +1,6 @@
 using Backend.Data;
 using Microsoft.AspNetCore.Mvc.Filters;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.EntityFrameworkCore;
 
 namespace Backend.Controllers
 {
@@ -25,22 +24,14 @@ namespace Backend.Controllers
                 return;
             }
 
-            var subjectClaim = User.FindFirst("sub")?.Value;
-            if (!Guid.TryParse(subjectClaim, out var subject) || subject == Guid.Empty)
+            var owner = await ApplicationUsers.ResolveAsync(_database, User, context.HttpContext.RequestAborted);
+            if (owner is null)
             {
                 context.Result = Forbid();
                 return;
             }
 
-            var owner = await _database.Users.AsNoTracking().Where(u => u.SupabaseUserId == subject)
-                .Select(u => (int?)u.Id).SingleOrDefaultAsync(context.HttpContext.RequestAborted);
-            if (!owner.HasValue)
-            {
-                context.Result = NotFound("No application user is linked to this Supabase account.");
-                return;
-            }
-
-            CurrentUserId = owner.Value;
+            CurrentUserId = owner.Id;
             await next();
         }
     }

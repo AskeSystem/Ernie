@@ -1,6 +1,7 @@
 using System.ComponentModel.DataAnnotations;
 using System.Net.Http.Headers;
 using System.Net.Http.Json;
+using Backend.Data;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
@@ -12,10 +13,12 @@ namespace Backend.Controllers
     public sealed class UsersController : Controller
     {
         private readonly IHttpClientFactory _clients;
+        private readonly ApplicationDbContext _database;
 
-        public UsersController(IHttpClientFactory clients)
+        public UsersController(IHttpClientFactory clients, ApplicationDbContext database)
         {
             _clients = clients;
+            _database = database;
         }
 
         // POST: /api/auth/register
@@ -27,7 +30,7 @@ namespace Backend.Controllers
             {
                 Content = JsonContent.Create(new { email = request.Email, password = request.Password })
             };
-            return Forward(message, ct);
+            return Forward(message, ct, signup: true);
         }
 
         // POST: /api/auth/refresh
@@ -59,27 +62,18 @@ namespace Backend.Controllers
 
             var request = new HttpRequestMessage(HttpMethod.Post, "logout?scope=local");
             request.Headers.Authorization = authorization;
-            return await Forward(request, ct);
+            return await Forward(request, ct, logout: true);
         }
 
-        private async Task<IActionResult> Forward(HttpRequestMessage request, CancellationToken ct)
+        private async Task<IActionResult> Forward(HttpRequestMessage request, CancellationToken ct,
+            bool signup = false, bool logout = false)
         {
             using (request)
             {
                 var client = _clients.CreateClient("SupabaseAuth");
                 using var response = await client.SendAsync(request, ct);
 
-                if (response.StatusCode == System.Net.HttpStatusCode.NoContent)
-                {
-                    return NoContent();
-                }
-
-                return new ContentResult
-                {
-                    StatusCode = (int)response.StatusCode,
-                    ContentType = response.Content.Headers.ContentType?.ToString(),
-                    Content = await response.Content.ReadAsStringAsync(ct)
-                };
+                return await SupabaseResponse.ReadAsync(response, _database, ct, signup, logout);
             }
         }
     }
