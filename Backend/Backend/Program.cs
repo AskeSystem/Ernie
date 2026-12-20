@@ -1,5 +1,7 @@
 using System.Security.Claims;
 using Backend.Data;
+using Backend.Controllers;
+using Backend.Services;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.EntityFrameworkCore;
 
@@ -12,6 +14,7 @@ var connectionString = builder.Configuration.GetConnectionString("DefaultConnect
 
 builder.Services.AddDbContext<ApplicationDbContext>(options =>
     options.UseNpgsql(connectionString));
+builder.Services.AddScoped<MealPlanService>();
 
 var authority = builder.Configuration["Supabase:Authority"]?.TrimEnd('/')
     ?? throw new InvalidOperationException("Missing Supabase:Authority.");

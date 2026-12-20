@@ -21,6 +21,8 @@ public class ApplicationDbContext : DbContext
     public DbSet<RecipeTag> RecipeTags => Set<RecipeTag>();
     public DbSet<Serving> Servings => Set<Serving>();
     public DbSet<NutritionProfile> NutritionProfiles => Set<NutritionProfile>();
+    public DbSet<MealPlan> MealPlans => Set<MealPlan>();
+    public DbSet<Meal> Meals => Set<Meal>();
     
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
@@ -44,6 +46,11 @@ public class ApplicationDbContext : DbContext
 
             entity.Property(x => x.Login)
                 .HasColumnName("login")
+                .HasMaxLength(128)
+                .IsRequired();
+            
+            entity.Property(x => x.Role)
+                .HasColumnName("role")
                 .HasMaxLength(128)
                 .IsRequired();
 
@@ -226,6 +233,48 @@ public class ApplicationDbContext : DbContext
             entity.HasOne(x => x.Tag).WithMany()
                 .HasForeignKey(x => x.TagId).OnDelete(DeleteBehavior.Cascade);
             entity.HasIndex(x => x.TagId).HasDatabaseName("recipes_to_tags_tag_idx");
+        });
+
+        modelBuilder.Entity<MealPlan>(entity =>
+        {
+            entity.ToTable("meal_plans", "public");
+            entity.HasKey(x => x.Id);
+            entity.Property(x => x.Id).HasColumnName("id").UseIdentityAlwaysColumn();
+            entity.Property(x => x.UserId).HasColumnName("user_id");
+            entity.HasOne<User>().WithMany().HasForeignKey(x => x.UserId).OnDelete(DeleteBehavior.Cascade);
+            entity.Property(x => x.Date).HasColumnName("date");
+            entity.HasIndex(x => new { x.UserId, x.Date }).IsUnique();
+            entity.Property(x => x.Version).HasColumnName("version").IsConcurrencyToken();
+            entity.Property(x => x.SavedAt).HasColumnName("saved_at");
+            entity.ComplexProperty(x => x.Targets, targets =>
+            {
+                targets.Property(x => x.Calories).HasColumnName("target_calories").HasPrecision(10, 2);
+                targets.Property(x => x.Protein).HasColumnName("target_protein").HasPrecision(10, 2);
+                targets.Property(x => x.Carbohydrates).HasColumnName("target_carbohydrates").HasPrecision(10, 2);
+                targets.Property(x => x.Fat).HasColumnName("target_fat").HasPrecision(10, 2);
+            });
+        });
+
+        modelBuilder.Entity<Meal>(entity =>
+        {
+            entity.ToTable("meals", "public");
+            entity.HasKey(x => new { x.MealPlanId, x.Id });
+            entity.HasOne<MealPlan>().WithMany(p => p.Meals)
+                .HasForeignKey(x => x.MealPlanId).OnDelete(DeleteBehavior.Cascade);
+            entity.Property(x => x.MealPlanId).HasColumnName("meal_plan_id");
+            entity.Property(x => x.Id).HasColumnName("id");
+            entity.Property(x => x.Type).HasColumnName("type").HasMaxLength(32);
+            entity.Property(x => x.Portions).HasColumnName("portions").HasPrecision(10, 3);
+            entity.Property(x => x.RecipeId).HasColumnName("recipe_id").IsRequired();
+            entity.Property(x => x.RecipeName).HasColumnName("recipe_name").HasMaxLength(128).IsRequired();
+            entity.Property(x => x.Warnings).HasColumnName("warnings");
+            entity.ComplexProperty(x => x.Nutrition, nutrition =>
+            {
+                nutrition.Property(x => x.Calories).HasColumnName("calories");
+                nutrition.Property(x => x.Protein).HasColumnName("protein");
+                nutrition.Property(x => x.Carbohydrates).HasColumnName("carbohydrates");
+                nutrition.Property(x => x.Fat).HasColumnName("fat");
+            });
         });
 
         modelBuilder.Entity<Serving>(entity =>
