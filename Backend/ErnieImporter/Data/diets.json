@@ -1,0 +1,885 @@
+[
+  {
+    "name": "Vegetarian",
+    "foods": [
+      {
+        "food": "Almond butter, creamy",
+        "category": "Nut and Seed Products"
+      },
+      {
+        "food": "Almond milk, unsweetened, plain, refrigerated",
+        "category": "Beverages"
+      },
+      {
+        "food": "Apples, fuji, with skin, raw",
+        "category": "Fruits and Fruit Juices"
+      },
+      {
+        "food": "Apples, honeycrisp, with skin, raw",
+        "category": "Fruits and Fruit Juices"
+      },
+      {
+        "food": "Applesauce, unsweetened, with added vitamin C",
+        "category": "Fruits and Fruit Juices"
+      },
+      {
+        "food": "Arugula, baby, raw",
+        "category": "Vegetables and Vegetable Products"
+      },
+      {
+        "food": "Asparagus, green, raw",
+        "category": "Vegetables and Vegetable Products"
+      },
+      {
+        "food": "Avocado, Hass, peeled, raw",
+        "category": "Fruits and Fruit Juices"
+      },
+      {
+        "food": "Bananas, overripe, raw",
+        "category": "Fruits and Fruit Juices"
+      },
+      {
+        "food": "Bananas, ripe and slightly ripe, raw",
+        "category": "Fruits and Fruit Juices"
+      },
+      {
+        "food": "Beans, black, canned, sodium added, drained and rinsed",
+        "category": "Legumes and Legume Products"
+      },
+      {
+        "food": "Beans, cannellini, canned, sodium added, drained and rinsed",
+        "category": "Legumes and Legume Products"
+      },
+      {
+        "food": "Beans, kidney, dark red, canned, sodium added, sugar added, drained and rinsed",
+        "category": "Legumes and Legume Products"
+      },
+      {
+        "food": "Beets, raw",
+        "category": "Vegetables and Vegetable Products"
+      },
+      {
+        "food": "Blueberries, raw",
+        "category": "Fruits and Fruit Juices"
+      },
+      {
+        "food": "Broccoli, raw",
+        "category": "Vegetables and Vegetable Products"
+      },
+      {
+        "food": "Brown rice, puffed",
+        "category": "Cereal Grains and Pasta"
+      },
+      {
+        "food": "Bulgur, dry, raw",
+        "category": "Cereal Grains and Pasta"
+      },
+      {
+        "food": "Cabbage, red, raw",
+        "category": "Vegetables and Vegetable Products"
+      },
+      {
+        "food": "Carrots, mature, raw",
+        "category": "Vegetables and Vegetable Products"
+      },
+      {
+        "food": "Cauliflower, raw",
+        "category": "Vegetables and Vegetable Products"
+      },
+      {
+        "food": "Celery, raw",
+        "category": "Vegetables and Vegetable Products"
+      },
+      {
+        "food": "Chia seeds, dry, raw",
+        "category": "Cereal Grains and Pasta"
+      },
+      {
+        "food": "Chickpeas (garbanzo beans, bengal gram), canned, sodium added, drained and rinsed",
+        "category": "Legumes and Legume Products"
+      },
+      {
+        "food": "Cucumber, with peel, raw",
+        "category": "Vegetables and Vegetable Products"
+      },
+      {
+        "food": "Eggplant, raw",
+        "category": "Vegetables and Vegetable Products"
+      },
+      {
+        "food": "Eggs, Grade A, Large, egg whole",
+        "category": "Dairy and Egg Products"
+      },
+      {
+        "food": "Farro, pearled, dry, raw",
+        "category": "Cereal Grains and Pasta"
+      },
+      {
+        "food": "Figs, dried, uncooked",
+        "category": "Fruits and Fruit Juices"
+      },
+      {
+        "food": "Flaxseed, ground",
+        "category": "Nut and Seed Products"
+      },
+      {
+        "food": "Garlic, raw",
+        "category": "Vegetables and Vegetable Products"
+      },
+      {
+        "food": "Kiwifruit (kiwi), green, peeled, raw",
+        "category": "Fruits and Fruit Juices"
+      },
+      {
+        "food": "Lentils, dry",
+        "category": "Legumes and Legume Products"
+      },
+      {
+        "food": "Lettuce, cos or romaine, raw",
+        "category": "Vegetables and Vegetable Products"
+      },
+      {
+        "food": "Mango, Ataulfo, peeled, raw",
+        "category": "Fruits and Fruit Juices"
+      },
+      {
+        "food": "Mushroom, crimini",
+        "category": "Vegetables and Vegetable Products"
+      },
+      {
+        "food": "Mustard, prepared, yellow",
+        "category": "Spices and Herbs"
+      },
+      {
+        "food": "Nuts, almonds, whole, raw",
+        "category": "Nut and Seed Products"
+      },
+      {
+        "food": "Nuts, pine nuts, raw",
+        "category": "Nut and Seed Products"
+      },
+      {
+        "food": "Nuts, pistachio nuts, raw",
+        "category": "Nut and Seed Products"
+      },
+      {
+        "food": "Nuts, walnuts, English, halves, raw",
+        "category": "Nut and Seed Products"
+      },
+      {
+        "food": "Oat milk, unsweetened, plain, refrigerated",
+        "category": "Beverages"
+      },
+      {
+        "food": "Oats, whole grain, rolled, old fashioned",
+        "category": "Cereal Grains and Pasta"
+      },
+      {
+        "food": "Olives, green, Manzanilla, stuffed with pimiento",
+        "category": "Fruits and Fruit Juices"
+      },
+      {
+        "food": "Onions, red, raw",
+        "category": "Vegetables and Vegetable Products"
+      },
+      {
+        "food": "Onions, yellow, raw",
+        "category": "Vegetables and Vegetable Products"
+      },
+      {
+        "food": "Orange juice, no pulp, not fortified, not from concentrate, refrigerated",
+        "category": "Fruits and Fruit Juices"
+      },
+      {
+        "food": "Oranges, raw, navels",
+        "category": "Fruits and Fruit Juices"
+      },
+      {
+        "food": "Peanut butter, creamy",
+        "category": "Legumes and Legume Products"
+      },
+      {
+        "food": "Peanuts, raw",
+        "category": "Legumes and Legume Products"
+      },
+      {
+        "food": "Pears, raw, bartlett",
+        "category": "Fruits and Fruit Juices"
+      },
+      {
+        "food": "Peppers, bell, red, raw",
+        "category": "Vegetables and Vegetable Products"
+      },
+      {
+        "food": "Peppers, jalapeno, seeded, raw",
+        "category": "Vegetables and Vegetable Products"
+      },
+      {
+        "food": "Potatoes, gold, without skin, raw",
+        "category": "Vegetables and Vegetable Products"
+      },
+      {
+        "food": "Raspberries, raw",
+        "category": "Fruits and Fruit Juices"
+      },
+      {
+        "food": "Rice, white, long grain, unenriched, raw",
+        "category": "Cereal Grains and Pasta"
+      },
+      {
+        "food": "Seeds, pumpkin seeds (pepitas), raw",
+        "category": "Nut and Seed Products"
+      },
+      {
+        "food": "Sesame butter, creamy",
+        "category": "Nut and Seed Products"
+      },
+      {
+        "food": "Soy milk, unsweetened, plain, shelf stable",
+        "category": "Legumes and Legume Products"
+      },
+      {
+        "food": "Spinach, baby",
+        "category": "Vegetables and Vegetable Products"
+      },
+      {
+        "food": "Spinach, mature",
+        "category": "Vegetables and Vegetable Products"
+      },
+      {
+        "food": "Squash, summer, green, zucchini, includes skin, raw",
+        "category": "Vegetables and Vegetable Products"
+      },
+      {
+        "food": "Strawberries, raw",
+        "category": "Fruits and Fruit Juices"
+      },
+      {
+        "food": "Sweet potatoes, orange flesh, without skin, raw",
+        "category": "Vegetables and Vegetable Products"
+      },
+      {
+        "food": "Tomato, paste, canned, without salt added",
+        "category": "Vegetables and Vegetable Products"
+      },
+      {
+        "food": "Tomato, puree, canned",
+        "category": "Vegetables and Vegetable Products"
+      },
+      {
+        "food": "Tomato, roma",
+        "category": "Vegetables and Vegetable Products"
+      },
+      {
+        "food": "Tomatoes, canned, red, ripe, diced",
+        "category": "Vegetables and Vegetable Products"
+      },
+      {
+        "food": "Tomatoes, crushed, canned",
+        "category": "Vegetables and Vegetable Products"
+      },
+      {
+        "food": "Tomatoes, grape, raw",
+        "category": "Vegetables and Vegetable Products"
+      },
+      {
+        "food": "Yogurt, Greek, plain, nonfat",
+        "category": "Dairy and Egg Products"
+      },
+      {
+        "food": "Yogurt, Greek, plain, whole milk",
+        "category": "Dairy and Egg Products"
+      }
+    ]
+  },
+  {
+    "name": "Vegan",
+    "foods": [
+      {
+        "food": "Almond butter, creamy",
+        "category": "Nut and Seed Products"
+      },
+      {
+        "food": "Almond milk, unsweetened, plain, refrigerated",
+        "category": "Beverages"
+      },
+      {
+        "food": "Apples, fuji, with skin, raw",
+        "category": "Fruits and Fruit Juices"
+      },
+      {
+        "food": "Apples, honeycrisp, with skin, raw",
+        "category": "Fruits and Fruit Juices"
+      },
+      {
+        "food": "Applesauce, unsweetened, with added vitamin C",
+        "category": "Fruits and Fruit Juices"
+      },
+      {
+        "food": "Arugula, baby, raw",
+        "category": "Vegetables and Vegetable Products"
+      },
+      {
+        "food": "Asparagus, green, raw",
+        "category": "Vegetables and Vegetable Products"
+      },
+      {
+        "food": "Avocado, Hass, peeled, raw",
+        "category": "Fruits and Fruit Juices"
+      },
+      {
+        "food": "Bananas, overripe, raw",
+        "category": "Fruits and Fruit Juices"
+      },
+      {
+        "food": "Bananas, ripe and slightly ripe, raw",
+        "category": "Fruits and Fruit Juices"
+      },
+      {
+        "food": "Beans, black, canned, sodium added, drained and rinsed",
+        "category": "Legumes and Legume Products"
+      },
+      {
+        "food": "Beans, cannellini, canned, sodium added, drained and rinsed",
+        "category": "Legumes and Legume Products"
+      },
+      {
+        "food": "Beans, kidney, dark red, canned, sodium added, sugar added, drained and rinsed",
+        "category": "Legumes and Legume Products"
+      },
+      {
+        "food": "Beets, raw",
+        "category": "Vegetables and Vegetable Products"
+      },
+      {
+        "food": "Blueberries, raw",
+        "category": "Fruits and Fruit Juices"
+      },
+      {
+        "food": "Broccoli, raw",
+        "category": "Vegetables and Vegetable Products"
+      },
+      {
+        "food": "Brown rice, puffed",
+        "category": "Cereal Grains and Pasta"
+      },
+      {
+        "food": "Bulgur, dry, raw",
+        "category": "Cereal Grains and Pasta"
+      },
+      {
+        "food": "Cabbage, red, raw",
+        "category": "Vegetables and Vegetable Products"
+      },
+      {
+        "food": "Carrots, mature, raw",
+        "category": "Vegetables and Vegetable Products"
+      },
+      {
+        "food": "Cauliflower, raw",
+        "category": "Vegetables and Vegetable Products"
+      },
+      {
+        "food": "Celery, raw",
+        "category": "Vegetables and Vegetable Products"
+      },
+      {
+        "food": "Chia seeds, dry, raw",
+        "category": "Cereal Grains and Pasta"
+      },
+      {
+        "food": "Chickpeas (garbanzo beans, bengal gram), canned, sodium added, drained and rinsed",
+        "category": "Legumes and Legume Products"
+      },
+      {
+        "food": "Cucumber, with peel, raw",
+        "category": "Vegetables and Vegetable Products"
+      },
+      {
+        "food": "Eggplant, raw",
+        "category": "Vegetables and Vegetable Products"
+      },
+      {
+        "food": "Farro, pearled, dry, raw",
+        "category": "Cereal Grains and Pasta"
+      },
+      {
+        "food": "Figs, dried, uncooked",
+        "category": "Fruits and Fruit Juices"
+      },
+      {
+        "food": "Flaxseed, ground",
+        "category": "Nut and Seed Products"
+      },
+      {
+        "food": "Garlic, raw",
+        "category": "Vegetables and Vegetable Products"
+      },
+      {
+        "food": "Kiwifruit (kiwi), green, peeled, raw",
+        "category": "Fruits and Fruit Juices"
+      },
+      {
+        "food": "Lentils, dry",
+        "category": "Legumes and Legume Products"
+      },
+      {
+        "food": "Lettuce, cos or romaine, raw",
+        "category": "Vegetables and Vegetable Products"
+      },
+      {
+        "food": "Mango, Ataulfo, peeled, raw",
+        "category": "Fruits and Fruit Juices"
+      },
+      {
+        "food": "Mushroom, crimini",
+        "category": "Vegetables and Vegetable Products"
+      },
+      {
+        "food": "Mustard, prepared, yellow",
+        "category": "Spices and Herbs"
+      },
+      {
+        "food": "Nuts, almonds, whole, raw",
+        "category": "Nut and Seed Products"
+      },
+      {
+        "food": "Nuts, pine nuts, raw",
+        "category": "Nut and Seed Products"
+      },
+      {
+        "food": "Nuts, pistachio nuts, raw",
+        "category": "Nut and Seed Products"
+      },
+      {
+        "food": "Nuts, walnuts, English, halves, raw",
+        "category": "Nut and Seed Products"
+      },
+      {
+        "food": "Oat milk, unsweetened, plain, refrigerated",
+        "category": "Beverages"
+      },
+      {
+        "food": "Oats, whole grain, rolled, old fashioned",
+        "category": "Cereal Grains and Pasta"
+      },
+      {
+        "food": "Olives, green, Manzanilla, stuffed with pimiento",
+        "category": "Fruits and Fruit Juices"
+      },
+      {
+        "food": "Onions, red, raw",
+        "category": "Vegetables and Vegetable Products"
+      },
+      {
+        "food": "Onions, yellow, raw",
+        "category": "Vegetables and Vegetable Products"
+      },
+      {
+        "food": "Orange juice, no pulp, not fortified, not from concentrate, refrigerated",
+        "category": "Fruits and Fruit Juices"
+      },
+      {
+        "food": "Oranges, raw, navels",
+        "category": "Fruits and Fruit Juices"
+      },
+      {
+        "food": "Peanut butter, creamy",
+        "category": "Legumes and Legume Products"
+      },
+      {
+        "food": "Peanuts, raw",
+        "category": "Legumes and Legume Products"
+      },
+      {
+        "food": "Pears, raw, bartlett",
+        "category": "Fruits and Fruit Juices"
+      },
+      {
+        "food": "Peppers, bell, red, raw",
+        "category": "Vegetables and Vegetable Products"
+      },
+      {
+        "food": "Peppers, jalapeno, seeded, raw",
+        "category": "Vegetables and Vegetable Products"
+      },
+      {
+        "food": "Potatoes, gold, without skin, raw",
+        "category": "Vegetables and Vegetable Products"
+      },
+      {
+        "food": "Raspberries, raw",
+        "category": "Fruits and Fruit Juices"
+      },
+      {
+        "food": "Rice, white, long grain, unenriched, raw",
+        "category": "Cereal Grains and Pasta"
+      },
+      {
+        "food": "Seeds, pumpkin seeds (pepitas), raw",
+        "category": "Nut and Seed Products"
+      },
+      {
+        "food": "Sesame butter, creamy",
+        "category": "Nut and Seed Products"
+      },
+      {
+        "food": "Soy milk, unsweetened, plain, shelf stable",
+        "category": "Legumes and Legume Products"
+      },
+      {
+        "food": "Spinach, baby",
+        "category": "Vegetables and Vegetable Products"
+      },
+      {
+        "food": "Spinach, mature",
+        "category": "Vegetables and Vegetable Products"
+      },
+      {
+        "food": "Squash, summer, green, zucchini, includes skin, raw",
+        "category": "Vegetables and Vegetable Products"
+      },
+      {
+        "food": "Strawberries, raw",
+        "category": "Fruits and Fruit Juices"
+      },
+      {
+        "food": "Sweet potatoes, orange flesh, without skin, raw",
+        "category": "Vegetables and Vegetable Products"
+      },
+      {
+        "food": "Tomato, paste, canned, without salt added",
+        "category": "Vegetables and Vegetable Products"
+      },
+      {
+        "food": "Tomato, puree, canned",
+        "category": "Vegetables and Vegetable Products"
+      },
+      {
+        "food": "Tomato, roma",
+        "category": "Vegetables and Vegetable Products"
+      },
+      {
+        "food": "Tomatoes, canned, red, ripe, diced",
+        "category": "Vegetables and Vegetable Products"
+      },
+      {
+        "food": "Tomatoes, crushed, canned",
+        "category": "Vegetables and Vegetable Products"
+      },
+      {
+        "food": "Tomatoes, grape, raw",
+        "category": "Vegetables and Vegetable Products"
+      }
+    ]
+  },
+  {
+    "name": "Pescatarian",
+    "foods": [
+      {
+        "food": "Almond butter, creamy",
+        "category": "Nut and Seed Products"
+      },
+      {
+        "food": "Almond milk, unsweetened, plain, refrigerated",
+        "category": "Beverages"
+      },
+      {
+        "food": "Apples, fuji, with skin, raw",
+        "category": "Fruits and Fruit Juices"
+      },
+      {
+        "food": "Apples, honeycrisp, with skin, raw",
+        "category": "Fruits and Fruit Juices"
+      },
+      {
+        "food": "Applesauce, unsweetened, with added vitamin C",
+        "category": "Fruits and Fruit Juices"
+      },
+      {
+        "food": "Arugula, baby, raw",
+        "category": "Vegetables and Vegetable Products"
+      },
+      {
+        "food": "Asparagus, green, raw",
+        "category": "Vegetables and Vegetable Products"
+      },
+      {
+        "food": "Avocado, Hass, peeled, raw",
+        "category": "Fruits and Fruit Juices"
+      },
+      {
+        "food": "Bananas, overripe, raw",
+        "category": "Fruits and Fruit Juices"
+      },
+      {
+        "food": "Bananas, ripe and slightly ripe, raw",
+        "category": "Fruits and Fruit Juices"
+      },
+      {
+        "food": "Beans, black, canned, sodium added, drained and rinsed",
+        "category": "Legumes and Legume Products"
+      },
+      {
+        "food": "Beans, cannellini, canned, sodium added, drained and rinsed",
+        "category": "Legumes and Legume Products"
+      },
+      {
+        "food": "Beans, kidney, dark red, canned, sodium added, sugar added, drained and rinsed",
+        "category": "Legumes and Legume Products"
+      },
+      {
+        "food": "Beets, raw",
+        "category": "Vegetables and Vegetable Products"
+      },
+      {
+        "food": "Blueberries, raw",
+        "category": "Fruits and Fruit Juices"
+      },
+      {
+        "food": "Broccoli, raw",
+        "category": "Vegetables and Vegetable Products"
+      },
+      {
+        "food": "Brown rice, puffed",
+        "category": "Cereal Grains and Pasta"
+      },
+      {
+        "food": "Bulgur, dry, raw",
+        "category": "Cereal Grains and Pasta"
+      },
+      {
+        "food": "Cabbage, red, raw",
+        "category": "Vegetables and Vegetable Products"
+      },
+      {
+        "food": "Carrots, mature, raw",
+        "category": "Vegetables and Vegetable Products"
+      },
+      {
+        "food": "Cauliflower, raw",
+        "category": "Vegetables and Vegetable Products"
+      },
+      {
+        "food": "Celery, raw",
+        "category": "Vegetables and Vegetable Products"
+      },
+      {
+        "food": "Chia seeds, dry, raw",
+        "category": "Cereal Grains and Pasta"
+      },
+      {
+        "food": "Chickpeas (garbanzo beans, bengal gram), canned, sodium added, drained and rinsed",
+        "category": "Legumes and Legume Products"
+      },
+      {
+        "food": "Crustaceans, shrimp, farm raised, raw",
+        "category": "Finfish and Shellfish Products"
+      },
+      {
+        "food": "Cucumber, with peel, raw",
+        "category": "Vegetables and Vegetable Products"
+      },
+      {
+        "food": "Eggplant, raw",
+        "category": "Vegetables and Vegetable Products"
+      },
+      {
+        "food": "Eggs, Grade A, Large, egg whole",
+        "category": "Dairy and Egg Products"
+      },
+      {
+        "food": "Farro, pearled, dry, raw",
+        "category": "Cereal Grains and Pasta"
+      },
+      {
+        "food": "Figs, dried, uncooked",
+        "category": "Fruits and Fruit Juices"
+      },
+      {
+        "food": "Fish, cod, Atlantic, wild caught, raw",
+        "category": "Finfish and Shellfish Products"
+      },
+      {
+        "food": "Fish, salmon, Atlantic, farm raised, raw",
+        "category": "Finfish and Shellfish Products"
+      },
+      {
+        "food": "Fish, tuna, light, canned in water, drained solids",
+        "category": "Finfish and Shellfish Products"
+      },
+      {
+        "food": "Flaxseed, ground",
+        "category": "Nut and Seed Products"
+      },
+      {
+        "food": "Garlic, raw",
+        "category": "Vegetables and Vegetable Products"
+      },
+      {
+        "food": "Kiwifruit (kiwi), green, peeled, raw",
+        "category": "Fruits and Fruit Juices"
+      },
+      {
+        "food": "Lentils, dry",
+        "category": "Legumes and Legume Products"
+      },
+      {
+        "food": "Lettuce, cos or romaine, raw",
+        "category": "Vegetables and Vegetable Products"
+      },
+      {
+        "food": "Mango, Ataulfo, peeled, raw",
+        "category": "Fruits and Fruit Juices"
+      },
+      {
+        "food": "Mushroom, crimini",
+        "category": "Vegetables and Vegetable Products"
+      },
+      {
+        "food": "Mustard, prepared, yellow",
+        "category": "Spices and Herbs"
+      },
+      {
+        "food": "Nuts, almonds, whole, raw",
+        "category": "Nut and Seed Products"
+      },
+      {
+        "food": "Nuts, pine nuts, raw",
+        "category": "Nut and Seed Products"
+      },
+      {
+        "food": "Nuts, pistachio nuts, raw",
+        "category": "Nut and Seed Products"
+      },
+      {
+        "food": "Nuts, walnuts, English, halves, raw",
+        "category": "Nut and Seed Products"
+      },
+      {
+        "food": "Oat milk, unsweetened, plain, refrigerated",
+        "category": "Beverages"
+      },
+      {
+        "food": "Oats, whole grain, rolled, old fashioned",
+        "category": "Cereal Grains and Pasta"
+      },
+      {
+        "food": "Olives, green, Manzanilla, stuffed with pimiento",
+        "category": "Fruits and Fruit Juices"
+      },
+      {
+        "food": "Onions, red, raw",
+        "category": "Vegetables and Vegetable Products"
+      },
+      {
+        "food": "Onions, yellow, raw",
+        "category": "Vegetables and Vegetable Products"
+      },
+      {
+        "food": "Orange juice, no pulp, not fortified, not from concentrate, refrigerated",
+        "category": "Fruits and Fruit Juices"
+      },
+      {
+        "food": "Oranges, raw, navels",
+        "category": "Fruits and Fruit Juices"
+      },
+      {
+        "food": "Peanut butter, creamy",
+        "category": "Legumes and Legume Products"
+      },
+      {
+        "food": "Peanuts, raw",
+        "category": "Legumes and Legume Products"
+      },
+      {
+        "food": "Pears, raw, bartlett",
+        "category": "Fruits and Fruit Juices"
+      },
+      {
+        "food": "Peppers, bell, red, raw",
+        "category": "Vegetables and Vegetable Products"
+      },
+      {
+        "food": "Peppers, jalapeno, seeded, raw",
+        "category": "Vegetables and Vegetable Products"
+      },
+      {
+        "food": "Potatoes, gold, without skin, raw",
+        "category": "Vegetables and Vegetable Products"
+      },
+      {
+        "food": "Raspberries, raw",
+        "category": "Fruits and Fruit Juices"
+      },
+      {
+        "food": "Rice, white, long grain, unenriched, raw",
+        "category": "Cereal Grains and Pasta"
+      },
+      {
+        "food": "Seeds, pumpkin seeds (pepitas), raw",
+        "category": "Nut and Seed Products"
+      },
+      {
+        "food": "Sesame butter, creamy",
+        "category": "Nut and Seed Products"
+      },
+      {
+        "food": "Soy milk, unsweetened, plain, shelf stable",
+        "category": "Legumes and Legume Products"
+      },
+      {
+        "food": "Spinach, baby",
+        "category": "Vegetables and Vegetable Products"
+      },
+      {
+        "food": "Spinach, mature",
+        "category": "Vegetables and Vegetable Products"
+      },
+      {
+        "food": "Squash, summer, green, zucchini, includes skin, raw",
+        "category": "Vegetables and Vegetable Products"
+      },
+      {
+        "food": "Strawberries, raw",
+        "category": "Fruits and Fruit Juices"
+      },
+      {
+        "food": "Sweet potatoes, orange flesh, without skin, raw",
+        "category": "Vegetables and Vegetable Products"
+      },
+      {
+        "food": "Tomato, paste, canned, without salt added",
+        "category": "Vegetables and Vegetable Products"
+      },
+      {
+        "food": "Tomato, puree, canned",
+        "category": "Vegetables and Vegetable Products"
+      },
+      {
+        "food": "Tomato, roma",
+        "category": "Vegetables and Vegetable Products"
+      },
+      {
+        "food": "Tomatoes, canned, red, ripe, diced",
+        "category": "Vegetables and Vegetable Products"
+      },
+      {
+        "food": "Tomatoes, crushed, canned",
+        "category": "Vegetables and Vegetable Products"
+      },
+      {
+        "food": "Tomatoes, grape, raw",
+        "category": "Vegetables and Vegetable Products"
+      },
+      {
+        "food": "Yogurt, Greek, plain, nonfat",
+        "category": "Dairy and Egg Products"
+      },
+      {
+        "food": "Yogurt, Greek, plain, whole milk",
+        "category": "Dairy and Egg Products"
+      }
+    ]
+  }
+]

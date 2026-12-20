@@ -1,0 +1,1356 @@
+[
+  {
+    "name": "Fig and walnut Greek yogurt bowls",
+    "portions": 2,
+    "ingredients": [
+      {
+        "food": "Yogurt, Greek, plain, whole milk",
+        "category": "Dairy and Egg Products",
+        "fdcId": 2259794,
+        "grams": 360
+      },
+      {
+        "food": "Figs, dried, uncooked",
+        "category": "Fruits and Fruit Juices",
+        "fdcId": 746768,
+        "grams": 50
+      },
+      {
+        "food": "Nuts, walnuts, English, halves, raw",
+        "category": "Nut and Seed Products",
+        "fdcId": 2346394,
+        "grams": 30
+      },
+      {
+        "food": "Apples, fuji, with skin, raw",
+        "category": "Fruits and Fruit Juices",
+        "fdcId": 1750340,
+        "grams": 160
+      }
+    ],
+    "steps": [
+      "Snip the stems off the dried figs. Dice the figs and soften them in a splash of hot water for 5 minutes.",
+      "Toast the walnuts in a dry pan for 2–3 minutes. Chop them and dice the cored apple.",
+      "Divide the yogurt between two bowls. Spoon the figs and their juices over it, then add the apple and walnuts."
+    ]
+  },
+  {
+    "name": "Blueberry and peanut butter overnight oats",
+    "portions": 2,
+    "ingredients": [
+      {
+        "food": "Oats, whole grain, rolled, old fashioned",
+        "category": "Cereal Grains and Pasta",
+        "fdcId": 2346396,
+        "grams": 100
+      },
+      {
+        "food": "Oat milk, unsweetened, plain, refrigerated",
+        "category": "Beverages",
+        "fdcId": 2257046,
+        "grams": 260
+      },
+      {
+        "food": "Peanut butter, creamy",
+        "category": "Legumes and Legume Products",
+        "fdcId": 2262072,
+        "grams": 36
+      },
+      {
+        "food": "Chia seeds, dry, raw",
+        "category": "Cereal Grains and Pasta",
+        "fdcId": 2710819,
+        "grams": 16
+      },
+      {
+        "food": "Blueberries, raw",
+        "category": "Fruits and Fruit Juices",
+        "fdcId": 2346411,
+        "grams": 140
+      }
+    ],
+    "steps": [
+      "Whisk the peanut butter with a little oat milk until smooth, then stir in the remaining milk.",
+      "Divide the oats and chia between two jars. Stir in the mixture and crush half the berries into the oats.",
+      "Cover and refrigerate for 6–12 hours. Stir again and top with the remaining berries."
+    ]
+  },
+  {
+    "name": "Banana oat pancakes with raspberry yogurt",
+    "portions": 2,
+    "ingredients": [
+      {
+        "food": "Bananas, overripe, raw",
+        "category": "Fruits and Fruit Juices",
+        "fdcId": 1105073,
+        "grams": 180
+      },
+      {
+        "food": "Oats, whole grain, rolled, old fashioned",
+        "category": "Cereal Grains and Pasta",
+        "fdcId": 2346396,
+        "grams": 90
+      },
+      {
+        "food": "Eggs, Grade A, Large, egg whole",
+        "category": "Dairy and Egg Products",
+        "fdcId": 748967,
+        "grams": 100
+      },
+      {
+        "food": "Yogurt, Greek, plain, nonfat",
+        "category": "Dairy and Egg Products",
+        "fdcId": 330137,
+        "grams": 120
+      },
+      {
+        "food": "Raspberries, raw",
+        "category": "Fruits and Fruit Juices",
+        "fdcId": 2346410,
+        "grams": 100
+      }
+    ],
+    "steps": [
+      "Grind the oats to flour. Mash the peeled banana, beat in the eggs and mix in the oats. Rest for 5 minutes.",
+      "Drop small rounds of batter into a nonstick pan over medium-low heat. Cook about 3 minutes per side until set throughout and the centers reach 71°C.",
+      "Crush the raspberries into the yogurt and spoon over the warm pancakes."
+    ]
+  },
+  {
+    "name": "Tomato and feta eggs on toast",
+    "portions": 2,
+    "ingredients": [
+      {
+        "food": "Eggs, Grade A, Large, egg whole",
+        "category": "Dairy and Egg Products",
+        "fdcId": 748967,
+        "grams": 200
+      },
+      {
+        "food": "Tomato, roma",
+        "category": "Vegetables and Vegetable Products",
+        "fdcId": 1999634,
+        "grams": 250
+      },
+      {
+        "food": "Cheese, feta, whole milk, crumbled",
+        "category": "Dairy and Egg Products",
+        "fdcId": 2259796,
+        "grams": 60
+      },
+      {
+        "food": "Bread, 100% whole wheat, commercial",
+        "category": "Baked Products",
+        "fdcId": 2758994,
+        "grams": 120
+      },
+      {
+        "food": "Spinach, baby",
+        "category": "Vegetables and Vegetable Products",
+        "fdcId": 1999632,
+        "grams": 80
+      }
+    ],
+    "steps": [
+      "Dice the tomatoes and simmer them in a nonstick skillet for 6–8 minutes until most of the liquid evaporates.",
+      "Wilt the spinach in the tomatoes. Beat the eggs and fold them through the vegetables over low heat until set, reaching 71°C.",
+      "Toast the bread, pile on the eggs and scatter the feta over the top."
+    ]
+  },
+  {
+    "name": "Pear and almond breakfast bulgur",
+    "portions": 2,
+    "ingredients": [
+      {
+        "food": "Bulgur, dry, raw",
+        "category": "Cereal Grains and Pasta",
+        "fdcId": 2710820,
+        "grams": 100
+      },
+      {
+        "food": "Almond milk, unsweetened, plain, refrigerated",
+        "category": "Beverages",
+        "fdcId": 2257045,
+        "grams": 300
+      },
+      {
+        "food": "Pears, raw, bartlett",
+        "category": "Fruits and Fruit Juices",
+        "fdcId": 746773,
+        "grams": 220
+      },
+      {
+        "food": "Almond butter, creamy",
+        "category": "Nut and Seed Products",
+        "fdcId": 2262074,
+        "grams": 32
+      },
+      {
+        "food": "Flaxseed, ground",
+        "category": "Nut and Seed Products",
+        "fdcId": 2262075,
+        "grams": 12
+      }
+    ],
+    "steps": [
+      "Core and dice the pear. Put half in a saucepan with the bulgur and almond milk.",
+      "Bring to a gentle simmer. Cover and cook until tender, about 12–18 minutes for medium bulgur. Add water if the pan gets dry.",
+      "Stir in the almond butter and ground flaxseed. Top with the rest of the pear."
+    ]
+  },
+  {
+    "name": "Mango and kiwi chia cups",
+    "portions": 2,
+    "ingredients": [
+      {
+        "food": "Chia seeds, dry, raw",
+        "category": "Cereal Grains and Pasta",
+        "fdcId": 2710819,
+        "grams": 50
+      },
+      {
+        "food": "Soy milk, unsweetened, plain, shelf stable",
+        "category": "Legumes and Legume Products",
+        "fdcId": 1999630,
+        "grams": 320
+      },
+      {
+        "food": "Mango, Ataulfo, peeled, raw",
+        "category": "Fruits and Fruit Juices",
+        "fdcId": 2710834,
+        "grams": 200
+      },
+      {
+        "food": "Kiwifruit (kiwi), green, peeled, raw",
+        "category": "Fruits and Fruit Juices",
+        "fdcId": 2710831,
+        "grams": 120
+      },
+      {
+        "food": "Nuts, pistachio nuts, raw",
+        "category": "Nut and Seed Products",
+        "fdcId": 2515379,
+        "grams": 24
+      }
+    ],
+    "steps": [
+      "Stir the chia into the soy milk. Stir again after 10 minutes to break up any clumps.",
+      "Divide between two glasses, cover and refrigerate for at least 4 hours.",
+      "Mash the mango, dice the kiwi and spoon both over the pudding. Finish with chopped pistachios."
+    ]
+  },
+  {
+    "name": "Chickpea salad with feta and olives",
+    "portions": 2,
+    "ingredients": [
+      {
+        "food": "Chickpeas (garbanzo beans, bengal gram), canned, sodium added, drained and rinsed",
+        "category": "Legumes and Legume Products",
+        "fdcId": 2644288,
+        "grams": 300
+      },
+      {
+        "food": "Cucumber, with peel, raw",
+        "category": "Vegetables and Vegetable Products",
+        "fdcId": 2346406,
+        "grams": 200
+      },
+      {
+        "food": "Tomatoes, grape, raw",
+        "category": "Vegetables and Vegetable Products",
+        "fdcId": 321360,
+        "grams": 200
+      },
+      {
+        "food": "Cheese, feta, whole milk, crumbled",
+        "category": "Dairy and Egg Products",
+        "fdcId": 2259796,
+        "grams": 80
+      },
+      {
+        "food": "Olives, green, Manzanilla, stuffed with pimiento",
+        "category": "Fruits and Fruit Juices",
+        "fdcId": 332791,
+        "grams": 50
+      },
+      {
+        "food": "Onions, red, raw",
+        "category": "Vegetables and Vegetable Products",
+        "fdcId": 790577,
+        "grams": 30
+      }
+    ],
+    "steps": [
+      "Thinly slice the onion. Soak it in cold water for 5 minutes and drain.",
+      "Halve the tomatoes and chop the cucumber and olives. Crush a few tomatoes against the side of the bowl to release their juice.",
+      "Fold in the drained chickpeas, onion and crumbled feta. Let the salad stand for 10 minutes before serving."
+    ]
+  },
+  {
+    "name": "Tuna and white bean mustard wraps",
+    "portions": 2,
+    "ingredients": [
+      {
+        "food": "Tortilla, wheat flour, shelf stable",
+        "category": "Baked Products",
+        "fdcId": 2758996,
+        "grams": 120
+      },
+      {
+        "food": "Fish, tuna, light, canned in water, drained solids",
+        "category": "Finfish and Shellfish Products",
+        "fdcId": 334194,
+        "grams": 160
+      },
+      {
+        "food": "Beans, cannellini, canned, sodium added, drained and rinsed",
+        "category": "Legumes and Legume Products",
+        "fdcId": 2644287,
+        "grams": 150
+      },
+      {
+        "food": "Yogurt, Greek, plain, nonfat",
+        "category": "Dairy and Egg Products",
+        "fdcId": 330137,
+        "grams": 60
+      },
+      {
+        "food": "Mustard, prepared, yellow",
+        "category": "Spices and Herbs",
+        "fdcId": 326698,
+        "grams": 12
+      },
+      {
+        "food": "Celery, raw",
+        "category": "Vegetables and Vegetable Products",
+        "fdcId": 2346405,
+        "grams": 60
+      },
+      {
+        "food": "Lettuce, cos or romaine, raw",
+        "category": "Vegetables and Vegetable Products",
+        "fdcId": 746769,
+        "grams": 50
+      }
+    ],
+    "steps": [
+      "Stir together the yogurt and mustard. Mash half the drained beans into this dressing.",
+      "Fold in the remaining beans, drained tuna and finely diced celery.",
+      "Lay the lettuce along the center of the tortillas. Add the filling, fold the sides in and roll tightly."
+    ]
+  },
+  {
+    "name": "Chicken and hummus crunch wraps",
+    "portions": 2,
+    "ingredients": [
+      {
+        "food": "Tortilla, wheat flour, shelf stable",
+        "category": "Baked Products",
+        "fdcId": 2758996,
+        "grams": 120
+      },
+      {
+        "food": "Chicken, broiler or fryers, breast, skinless, boneless, meat only, cooked, braised",
+        "category": "Poultry Products",
+        "fdcId": 331960,
+        "grams": 180
+      },
+      {
+        "food": "Hummus, commercial",
+        "category": "Legumes and Legume Products",
+        "fdcId": 321358,
+        "grams": 90
+      },
+      {
+        "food": "Carrots, mature, raw",
+        "category": "Vegetables and Vegetable Products",
+        "fdcId": 2258586,
+        "grams": 80
+      },
+      {
+        "food": "Cucumber, with peel, raw",
+        "category": "Vegetables and Vegetable Products",
+        "fdcId": 2346406,
+        "grams": 100
+      },
+      {
+        "food": "Cabbage, red, raw",
+        "category": "Vegetables and Vegetable Products",
+        "fdcId": 2346408,
+        "grams": 70
+      }
+    ],
+    "steps": [
+      "Shred the cooked chicken, grate the carrot and finely slice the cabbage and cucumber.",
+      "Warm the tortillas in a dry pan for 15 seconds per side and spread them with hummus.",
+      "Layer the chicken and vegetables across the middle. Fold in the ends, roll and slice each wrap diagonally."
+    ]
+  },
+  {
+    "name": "Roasted beet and orange farro salad",
+    "portions": 2,
+    "ingredients": [
+      {
+        "food": "Farro, pearled, dry, raw",
+        "category": "Cereal Grains and Pasta",
+        "fdcId": 2710828,
+        "grams": 120
+      },
+      {
+        "food": "Beets, raw",
+        "category": "Vegetables and Vegetable Products",
+        "fdcId": 2685576,
+        "grams": 240
+      },
+      {
+        "food": "Oranges, raw, navels",
+        "category": "Fruits and Fruit Juices",
+        "fdcId": 746771,
+        "grams": 180
+      },
+      {
+        "food": "Arugula, baby, raw",
+        "category": "Vegetables and Vegetable Products",
+        "fdcId": 2710822,
+        "grams": 60
+      },
+      {
+        "food": "Nuts, walnuts, English, halves, raw",
+        "category": "Nut and Seed Products",
+        "fdcId": 2346394,
+        "grams": 25
+      },
+      {
+        "food": "Mustard, prepared, yellow",
+        "category": "Spices and Herbs",
+        "fdcId": 326698,
+        "grams": 10
+      }
+    ],
+    "steps": [
+      "Cut the peeled beets into 2 cm cubes. Place in a covered baking dish with 3 tablespoons of water. Roast at 200°C until tender, about 35 minutes.",
+      "Meanwhile, simmer the farro in plenty of water until tender, about 20–30 minutes. Drain.",
+      "Peel the orange and cut it into segments over a bowl. Squeeze the membranes into the bowl and whisk the juice with mustard.",
+      "Toss the warm farro and beets with the dressing. Fold in the orange, arugula and chopped walnuts."
+    ]
+  },
+  {
+    "name": "Black bean and avocado tacos",
+    "portions": 2,
+    "ingredients": [
+      {
+        "food": "Tortilla, corn, shelf stable",
+        "category": "Baked Products",
+        "fdcId": 2758997,
+        "grams": 150
+      },
+      {
+        "food": "Beans, black, canned, sodium added, drained and rinsed",
+        "category": "Legumes and Legume Products",
+        "fdcId": 2644285,
+        "grams": 240
+      },
+      {
+        "food": "Avocado, Hass, peeled, raw",
+        "category": "Fruits and Fruit Juices",
+        "fdcId": 2710824,
+        "grams": 120
+      },
+      {
+        "food": "Cabbage, red, raw",
+        "category": "Vegetables and Vegetable Products",
+        "fdcId": 2346408,
+        "grams": 100
+      },
+      {
+        "food": "Sauce, salsa, ready-to-serve",
+        "category": "Soups, Sauces, and Gravies",
+        "fdcId": 746777,
+        "grams": 100
+      },
+      {
+        "food": "Peppers, bell, red, raw",
+        "category": "Vegetables and Vegetable Products",
+        "fdcId": 2258590,
+        "grams": 100
+      }
+    ],
+    "steps": [
+      "Thinly slice the pepper and cabbage. Char the pepper in a hot dry skillet for 3–4 minutes.",
+      "Add the drained beans and half the salsa. Heat through and crush a spoonful of beans to bind the filling.",
+      "Warm the corn tortillas. Fill with beans, cabbage, sliced avocado and the remaining salsa."
+    ]
+  },
+  {
+    "name": "Crispy mushroom and mozzarella melts",
+    "portions": 2,
+    "ingredients": [
+      {
+        "food": "Bread, 100% whole wheat, commercial",
+        "category": "Baked Products",
+        "fdcId": 2758994,
+        "grams": 160
+      },
+      {
+        "food": "Mushroom, crimini",
+        "category": "Vegetables and Vegetable Products",
+        "fdcId": 2003601,
+        "grams": 250
+      },
+      {
+        "food": "Cheese, mozzarella, low moisture, part-skim",
+        "category": "Dairy and Egg Products",
+        "fdcId": 329370,
+        "grams": 100
+      },
+      {
+        "food": "Spinach, baby",
+        "category": "Vegetables and Vegetable Products",
+        "fdcId": 1999632,
+        "grams": 80
+      },
+      {
+        "food": "Garlic, raw",
+        "category": "Vegetables and Vegetable Products",
+        "fdcId": 1104647,
+        "grams": 5
+      },
+      {
+        "food": "Sauce, pasta, spaghetti/marinara, ready-to-serve",
+        "category": "Soups, Sauces, and Gravies",
+        "fdcId": 332282,
+        "grams": 80
+      }
+    ],
+    "steps": [
+      "Slice the mushrooms and cook in a hot nonstick pan for 6–8 minutes until their liquid evaporates.",
+      "Add minced garlic and spinach. Stir until wilted, then take off the heat.",
+      "Toast the bread lightly. Spread with marinara, pile on the mushrooms and add shredded mozzarella. Grill under the broiler for 2–4 minutes until bubbling."
+    ]
+  },
+  {
+    "name": "Lentil and bulgur pilaf with browned onions",
+    "portions": 3,
+    "ingredients": [
+      {
+        "food": "Lentils, dry",
+        "category": "Legumes and Legume Products",
+        "fdcId": 2644283,
+        "grams": 150
+      },
+      {
+        "food": "Bulgur, dry, raw",
+        "category": "Cereal Grains and Pasta",
+        "fdcId": 2710820,
+        "grams": 150
+      },
+      {
+        "food": "Onions, yellow, raw",
+        "category": "Vegetables and Vegetable Products",
+        "fdcId": 790646,
+        "grams": 250
+      },
+      {
+        "food": "Garlic, raw",
+        "category": "Vegetables and Vegetable Products",
+        "fdcId": 1104647,
+        "grams": 8
+      },
+      {
+        "food": "Tomato, puree, canned",
+        "category": "Vegetables and Vegetable Products",
+        "fdcId": 2685582,
+        "grams": 120
+      },
+      {
+        "food": "Seeds, pumpkin seeds (pepitas), raw",
+        "category": "Nut and Seed Products",
+        "fdcId": 2515380,
+        "grams": 30
+      }
+    ],
+    "steps": [
+      "Simmer the lentils in ample water until just tender, about 18–25 minutes. Drain and reserve the liquid.",
+      "Slice the onions thinly. Brown them in a wide nonstick pan for 15–20 minutes, adding small splashes of water to lift the browned bits. Reserve half for topping.",
+      "Stir minced garlic, tomato puree and bulgur into the pan. Add 330 ml of the cooking liquid and simmer covered for 12–18 minutes until tender.",
+      "Fold in the lentils and heat through. Top with the reserved onions and dry-toasted pumpkin seeds."
+    ]
+  },
+  {
+    "name": "Smoky skillet eggplant spaghetti",
+    "portions": 2,
+    "ingredients": [
+      {
+        "food": "Pasta, dry, whole grain, spaghetti",
+        "category": "Cereal Grains and Pasta",
+        "fdcId": 2759000,
+        "grams": 170
+      },
+      {
+        "food": "Eggplant, raw",
+        "category": "Vegetables and Vegetable Products",
+        "fdcId": 2685577,
+        "grams": 300
+      },
+      {
+        "food": "Tomatoes, crushed, canned",
+        "category": "Vegetables and Vegetable Products",
+        "fdcId": 2685581,
+        "grams": 320
+      },
+      {
+        "food": "Garlic, raw",
+        "category": "Vegetables and Vegetable Products",
+        "fdcId": 1104647,
+        "grams": 8
+      },
+      {
+        "food": "Olives, green, Manzanilla, stuffed with pimiento",
+        "category": "Fruits and Fruit Juices",
+        "fdcId": 332791,
+        "grams": 50
+      },
+      {
+        "food": "Nuts, pine nuts, raw",
+        "category": "Nut and Seed Products",
+        "fdcId": 2346392,
+        "grams": 24
+      }
+    ],
+    "steps": [
+      "Cut the eggplant into small cubes. Brown in a hot dry nonstick pan in batches, about 8 minutes.",
+      "Add minced garlic, crushed tomatoes and a splash of water. Cover and simmer for 15 minutes until the eggplant is soft.",
+      "Boil the spaghetti according to the package and drain. Toss with the sauce and sliced olives, then scatter with toasted pine nuts."
+    ]
+  },
+  {
+    "name": "Sweet potatoes with black beans and avocado",
+    "portions": 2,
+    "ingredients": [
+      {
+        "food": "Sweet potatoes, orange flesh, without skin, raw",
+        "category": "Vegetables and Vegetable Products",
+        "fdcId": 2346404,
+        "grams": 500
+      },
+      {
+        "food": "Beans, black, canned, sodium added, drained and rinsed",
+        "category": "Legumes and Legume Products",
+        "fdcId": 2644285,
+        "grams": 280
+      },
+      {
+        "food": "Sauce, salsa, ready-to-serve",
+        "category": "Soups, Sauces, and Gravies",
+        "fdcId": 746777,
+        "grams": 120
+      },
+      {
+        "food": "Avocado, Hass, peeled, raw",
+        "category": "Fruits and Fruit Juices",
+        "fdcId": 2710824,
+        "grams": 140
+      },
+      {
+        "food": "Onions, red, raw",
+        "category": "Vegetables and Vegetable Products",
+        "fdcId": 790577,
+        "grams": 30
+      }
+    ],
+    "steps": [
+      "Cut peeled sweet potatoes lengthwise into thick wedges. Roast on parchment at 210°C for 25–35 minutes, turning once.",
+      "Warm the beans with half the salsa and a spoonful of water. Mash a quarter of the beans for a thicker texture.",
+      "Divide the wedges between plates. Top with beans, diced avocado, finely chopped onion and the remaining salsa."
+    ]
+  },
+  {
+    "name": "Creamy cauliflower and cannellini soup",
+    "portions": 3,
+    "ingredients": [
+      {
+        "food": "Cauliflower, raw",
+        "category": "Vegetables and Vegetable Products",
+        "fdcId": 2685573,
+        "grams": 600
+      },
+      {
+        "food": "Beans, cannellini, canned, sodium added, drained and rinsed",
+        "category": "Legumes and Legume Products",
+        "fdcId": 2644287,
+        "grams": 400
+      },
+      {
+        "food": "Onions, yellow, raw",
+        "category": "Vegetables and Vegetable Products",
+        "fdcId": 790646,
+        "grams": 150
+      },
+      {
+        "food": "Garlic, raw",
+        "category": "Vegetables and Vegetable Products",
+        "fdcId": 1104647,
+        "grams": 10
+      },
+      {
+        "food": "Sesame butter, creamy",
+        "category": "Nut and Seed Products",
+        "fdcId": 2262073,
+        "grams": 45
+      },
+      {
+        "food": "Bread, 100% whole wheat, commercial",
+        "category": "Baked Products",
+        "fdcId": 2758994,
+        "grams": 150
+      }
+    ],
+    "steps": [
+      "Soften chopped onion and garlic in a covered pot with 60 ml of water for 5 minutes.",
+      "Add cauliflower florets, drained beans and 700 ml of water. Simmer for 18–22 minutes until the cauliflower is tender.",
+      "Blend in the pot with an immersion blender. Stir in the sesame butter and thin with hot water to taste.",
+      "Toast the bread, cut into cubes and scatter over the soup just before serving."
+    ]
+  },
+  {
+    "name": "Peanut noodles with broccoli and red pepper",
+    "portions": 2,
+    "ingredients": [
+      {
+        "food": "Pasta, dry, enriched, spaghetti",
+        "category": "Cereal Grains and Pasta",
+        "fdcId": 2758998,
+        "grams": 160
+      },
+      {
+        "food": "Broccoli, raw",
+        "category": "Vegetables and Vegetable Products",
+        "fdcId": 747447,
+        "grams": 220
+      },
+      {
+        "food": "Peppers, bell, red, raw",
+        "category": "Vegetables and Vegetable Products",
+        "fdcId": 2258590,
+        "grams": 140
+      },
+      {
+        "food": "Peanut butter, creamy",
+        "category": "Legumes and Legume Products",
+        "fdcId": 2262072,
+        "grams": 55
+      },
+      {
+        "food": "Orange juice, no pulp, not fortified, not from concentrate, refrigerated",
+        "category": "Fruits and Fruit Juices",
+        "fdcId": 2003597,
+        "grams": 70
+      },
+      {
+        "food": "Garlic, raw",
+        "category": "Vegetables and Vegetable Products",
+        "fdcId": 1104647,
+        "grams": 5
+      },
+      {
+        "food": "Peanuts, raw",
+        "category": "Legumes and Legume Products",
+        "fdcId": 2515376,
+        "grams": 20
+      }
+    ],
+    "steps": [
+      "Roast the peanuts at 175°C for 12–15 minutes until golden. Cool and chop.",
+      "Boil the spaghetti according to the package. Add small broccoli florets for the final 3 minutes. Reserve a cup of water and drain.",
+      "Soften sliced pepper and minced garlic in a skillet with a splash of pasta water. Whisk the peanut butter with orange juice and a little more pasta water.",
+      "Toss the pasta and vegetables with the sauce over low heat until glossy. Top with peanuts."
+    ]
+  },
+  {
+    "name": "Tomato rice with spinach and chickpeas",
+    "portions": 3,
+    "ingredients": [
+      {
+        "food": "Rice, white, long grain, unenriched, raw",
+        "category": "Cereal Grains and Pasta",
+        "fdcId": 2512381,
+        "grams": 180
+      },
+      {
+        "food": "Chickpeas (garbanzo beans, bengal gram), canned, sodium added, drained and rinsed",
+        "category": "Legumes and Legume Products",
+        "fdcId": 2644288,
+        "grams": 300
+      },
+      {
+        "food": "Spinach, mature",
+        "category": "Vegetables and Vegetable Products",
+        "fdcId": 1999633,
+        "grams": 250
+      },
+      {
+        "food": "Tomatoes, canned, red, ripe, diced",
+        "category": "Vegetables and Vegetable Products",
+        "fdcId": 333281,
+        "grams": 300
+      },
+      {
+        "food": "Onions, yellow, raw",
+        "category": "Vegetables and Vegetable Products",
+        "fdcId": 790646,
+        "grams": 100
+      },
+      {
+        "food": "Garlic, raw",
+        "category": "Vegetables and Vegetable Products",
+        "fdcId": 1104647,
+        "grams": 6
+      },
+      {
+        "food": "Tomato, paste, canned, without salt added",
+        "category": "Vegetables and Vegetable Products",
+        "fdcId": 2685580,
+        "grams": 25
+      }
+    ],
+    "steps": [
+      "Soften chopped onion and garlic in a covered pot with 50 ml of water for 5 minutes. Stir in the tomato paste for 1 minute.",
+      "Add rinsed rice, diced tomatoes with their juices and 260 ml of water. Bring to a simmer and cover tightly.",
+      "Cook on low for 15–20 minutes, adding hot water if needed. Fold in drained chickpeas and chopped spinach, then cook until hot and tender.",
+      "Rest covered off the heat for 5 minutes and fluff with a fork."
+    ]
+  },
+  {
+    "name": "Salmon with asparagus and mustard yogurt",
+    "portions": 2,
+    "ingredients": [
+      {
+        "food": "Fish, salmon, Atlantic, farm raised, raw",
+        "category": "Finfish and Shellfish Products",
+        "fdcId": 2684441,
+        "grams": 320
+      },
+      {
+        "food": "Asparagus, green, raw",
+        "category": "Vegetables and Vegetable Products",
+        "fdcId": 2710823,
+        "grams": 300
+      },
+      {
+        "food": "Potatoes, gold, without skin, raw",
+        "category": "Vegetables and Vegetable Products",
+        "fdcId": 2346403,
+        "grams": 400
+      },
+      {
+        "food": "Yogurt, Greek, plain, nonfat",
+        "category": "Dairy and Egg Products",
+        "fdcId": 330137,
+        "grams": 100
+      },
+      {
+        "food": "Mustard, prepared, yellow",
+        "category": "Spices and Herbs",
+        "fdcId": 326698,
+        "grams": 15
+      }
+    ],
+    "steps": [
+      "Heat the oven to 210°C. Slice the peeled potatoes into 1 cm rounds. Simmer in water for 8 minutes, drain and spread on a lined tray.",
+      "Roast the potatoes for 15 minutes. Add trimmed asparagus and two salmon fillets to the tray.",
+      "Roast for another 12–16 minutes, checking that the thickest part of each fillet reaches 63°C.",
+      "Stir the mustard into the yogurt and spoon it alongside the salmon and vegetables."
+    ]
+  },
+  {
+    "name": "Chicken and pepper bulgur bowls",
+    "portions": 2,
+    "ingredients": [
+      {
+        "food": "Chicken, breast, boneless, skinless, raw",
+        "category": "Poultry Products",
+        "fdcId": 2646170,
+        "grams": 300
+      },
+      {
+        "food": "Bulgur, dry, raw",
+        "category": "Cereal Grains and Pasta",
+        "fdcId": 2710820,
+        "grams": 130
+      },
+      {
+        "food": "Peppers, bell, red, raw",
+        "category": "Vegetables and Vegetable Products",
+        "fdcId": 2258590,
+        "grams": 160
+      },
+      {
+        "food": "Squash, summer, green, zucchini, includes skin, raw",
+        "category": "Vegetables and Vegetable Products",
+        "fdcId": 2685568,
+        "grams": 200
+      },
+      {
+        "food": "Yogurt, Greek, plain, whole milk",
+        "category": "Dairy and Egg Products",
+        "fdcId": 2259794,
+        "grams": 100
+      },
+      {
+        "food": "Garlic, raw",
+        "category": "Vegetables and Vegetable Products",
+        "fdcId": 1104647,
+        "grams": 5
+      },
+      {
+        "food": "Cucumber, with peel, raw",
+        "category": "Vegetables and Vegetable Products",
+        "fdcId": 2346406,
+        "grams": 80
+      }
+    ],
+    "steps": [
+      "Cook the bulgur in water according to the package. Grate the cucumber, squeeze it dry and mix it with yogurt and minced garlic.",
+      "Slice the pepper and zucchini. Cook in a hot nonstick pan for 5–7 minutes, then transfer to a plate.",
+      "Cut the chicken into strips on a separate board. Cook in the pan over medium-high heat for 7–10 minutes, turning until the thickest pieces reach 74°C.",
+      "Divide the bulgur, vegetables and chicken between bowls. Spoon the cucumber yogurt over each."
+    ]
+  },
+  {
+    "name": "Beef and rice stuffed peppers",
+    "portions": 4,
+    "ingredients": [
+      {
+        "food": "Peppers, bell, red, raw",
+        "category": "Vegetables and Vegetable Products",
+        "fdcId": 2258590,
+        "grams": 700
+      },
+      {
+        "food": "Beef, ground, 90% lean meat / 10% fat, raw",
+        "category": "Beef Products",
+        "fdcId": 2514743,
+        "grams": 400
+      },
+      {
+        "food": "Rice, white, long grain, unenriched, raw",
+        "category": "Cereal Grains and Pasta",
+        "fdcId": 2512381,
+        "grams": 160
+      },
+      {
+        "food": "Onions, yellow, raw",
+        "category": "Vegetables and Vegetable Products",
+        "fdcId": 790646,
+        "grams": 100
+      },
+      {
+        "food": "Tomatoes, crushed, canned",
+        "category": "Vegetables and Vegetable Products",
+        "fdcId": 2685581,
+        "grams": 400
+      },
+      {
+        "food": "Cheese, mozzarella, low moisture, part-skim",
+        "category": "Dairy and Egg Products",
+        "fdcId": 329370,
+        "grams": 100
+      }
+    ],
+    "steps": [
+      "Cook the rice in water according to the package. Halve four large peppers lengthwise, remove the seeds and place cut side up in a baking dish.",
+      "Brown the beef and chopped onion in a skillet, breaking up the meat until it reaches 71°C. Stir in the cooked rice and half the crushed tomatoes.",
+      "Spoon the filling into the peppers. Pour the remaining tomatoes and 100 ml of water around them. Cover and bake at 190°C for 30 minutes.",
+      "Uncover, top with grated mozzarella and bake for another 10–15 minutes until the peppers are tender and the filling reaches 74°C."
+    ]
+  },
+  {
+    "name": "Cod baked with tomatoes and green olives",
+    "portions": 2,
+    "ingredients": [
+      {
+        "food": "Fish, cod, Atlantic, wild caught, raw",
+        "category": "Finfish and Shellfish Products",
+        "fdcId": 2684444,
+        "grams": 340
+      },
+      {
+        "food": "Tomatoes, grape, raw",
+        "category": "Vegetables and Vegetable Products",
+        "fdcId": 321360,
+        "grams": 250
+      },
+      {
+        "food": "Olives, green, Manzanilla, stuffed with pimiento",
+        "category": "Fruits and Fruit Juices",
+        "fdcId": 332791,
+        "grams": 60
+      },
+      {
+        "food": "Garlic, raw",
+        "category": "Vegetables and Vegetable Products",
+        "fdcId": 1104647,
+        "grams": 6
+      },
+      {
+        "food": "Beans, cannellini, canned, sodium added, drained and rinsed",
+        "category": "Legumes and Legume Products",
+        "fdcId": 2644287,
+        "grams": 280
+      },
+      {
+        "food": "Arugula, baby, raw",
+        "category": "Vegetables and Vegetable Products",
+        "fdcId": 2710822,
+        "grams": 50
+      }
+    ],
+    "steps": [
+      "Halve the tomatoes, slice the olives and mince the garlic. Stir with the drained beans in a shallow baking dish.",
+      "Bake at 200°C for 15 minutes. Crush some tomatoes with a fork to release their juices.",
+      "Nestle two cod fillets into the beans. Bake for 12–18 minutes until the fish reaches 63°C at the center. Serve over arugula."
+    ]
+  },
+  {
+    "name": "Turkey and kidney bean skillet chili",
+    "portions": 4,
+    "ingredients": [
+      {
+        "food": "Turkey, ground, 93% lean/ 7% fat, raw",
+        "category": "Poultry Products",
+        "fdcId": 2514747,
+        "grams": 450
+      },
+      {
+        "food": "Beans, kidney, dark red, canned, sodium added, sugar added, drained and rinsed",
+        "category": "Legumes and Legume Products",
+        "fdcId": 2644289,
+        "grams": 400
+      },
+      {
+        "food": "Tomatoes, crushed, canned",
+        "category": "Vegetables and Vegetable Products",
+        "fdcId": 2685581,
+        "grams": 500
+      },
+      {
+        "food": "Onions, yellow, raw",
+        "category": "Vegetables and Vegetable Products",
+        "fdcId": 790646,
+        "grams": 150
+      },
+      {
+        "food": "Peppers, bell, red, raw",
+        "category": "Vegetables and Vegetable Products",
+        "fdcId": 2258590,
+        "grams": 200
+      },
+      {
+        "food": "Peppers, jalapeno, seeded, raw",
+        "category": "Vegetables and Vegetable Products",
+        "fdcId": 2747661,
+        "grams": 20
+      },
+      {
+        "food": "Garlic, raw",
+        "category": "Vegetables and Vegetable Products",
+        "fdcId": 1104647,
+        "grams": 10
+      },
+      {
+        "food": "Tomato, paste, canned, without salt added",
+        "category": "Vegetables and Vegetable Products",
+        "fdcId": 2685580,
+        "grams": 35
+      },
+      {
+        "food": "Cheese, cheddar",
+        "category": "Dairy and Egg Products",
+        "fdcId": 328637,
+        "grams": 80
+      }
+    ],
+    "steps": [
+      "Finely chop the onion, bell pepper, seeded jalapeño and garlic. Soften in a wide covered pan with 50 ml of water for 6 minutes.",
+      "Add ground turkey and cook, breaking up the pieces, until the meat reaches 74°C.",
+      "Stir in the tomato paste, crushed tomatoes and drained kidney beans. Simmer uncovered for 20 minutes, stirring occasionally.",
+      "Mash a few beans against the side of the pan to thicken the chili. Finish each bowl with grated cheddar."
+    ]
+  },
+  {
+    "name": "Shrimp spaghetti with blistered tomatoes",
+    "portions": 2,
+    "ingredients": [
+      {
+        "food": "Pasta, dry, enriched, spaghetti",
+        "category": "Cereal Grains and Pasta",
+        "fdcId": 2758998,
+        "grams": 170
+      },
+      {
+        "food": "Crustaceans, shrimp, farm raised, raw",
+        "category": "Finfish and Shellfish Products",
+        "fdcId": 2684443,
+        "grams": 280
+      },
+      {
+        "food": "Tomatoes, grape, raw",
+        "category": "Vegetables and Vegetable Products",
+        "fdcId": 321360,
+        "grams": 300
+      },
+      {
+        "food": "Garlic, raw",
+        "category": "Vegetables and Vegetable Products",
+        "fdcId": 1104647,
+        "grams": 8
+      },
+      {
+        "food": "Spinach, baby",
+        "category": "Vegetables and Vegetable Products",
+        "fdcId": 1999632,
+        "grams": 100
+      },
+      {
+        "food": "Cream cheese, full fat, block",
+        "category": "Dairy and Egg Products",
+        "fdcId": 2346385,
+        "grams": 50
+      }
+    ],
+    "steps": [
+      "Boil the spaghetti according to the package. Reserve 150 ml of cooking water and drain.",
+      "Blister halved tomatoes in a hot nonstick skillet for 4 minutes. Add minced garlic and a splash of pasta water.",
+      "Add peeled shrimp and cook, turning, until opaque and pearly throughout. Fold in the spinach to wilt.",
+      "Lower the heat. Stir in the cream cheese and enough pasta water for a silky sauce. Toss with the spaghetti."
+    ]
+  },
+  {
+    "name": "Cucumber hummus boats with toasted seeds",
+    "portions": 2,
+    "ingredients": [
+      {
+        "food": "Cucumber, with peel, raw",
+        "category": "Vegetables and Vegetable Products",
+        "fdcId": 2346406,
+        "grams": 300
+      },
+      {
+        "food": "Hummus, commercial",
+        "category": "Legumes and Legume Products",
+        "fdcId": 321358,
+        "grams": 140
+      },
+      {
+        "food": "Peppers, bell, red, raw",
+        "category": "Vegetables and Vegetable Products",
+        "fdcId": 2258590,
+        "grams": 80
+      },
+      {
+        "food": "Seeds, pumpkin seeds (pepitas), raw",
+        "category": "Nut and Seed Products",
+        "fdcId": 2515380,
+        "grams": 20
+      }
+    ],
+    "steps": [
+      "Toast the pumpkin seeds in a dry pan until they begin to pop, then cool.",
+      "Halve the cucumber lengthwise, scoop out a shallow channel and chop the scooped flesh. Dice the pepper.",
+      "Mix the chopped cucumber with hummus. Fill the cucumber halves, top with pepper and toasted seeds and cut into short sections."
+    ]
+  },
+  {
+    "name": "Baked apples with walnut oat crumble",
+    "portions": 2,
+    "ingredients": [
+      {
+        "food": "Apples, honeycrisp, with skin, raw",
+        "category": "Fruits and Fruit Juices",
+        "fdcId": 1750343,
+        "grams": 340
+      },
+      {
+        "food": "Oats, whole grain, rolled, old fashioned",
+        "category": "Cereal Grains and Pasta",
+        "fdcId": 2346396,
+        "grams": 45
+      },
+      {
+        "food": "Nuts, walnuts, English, halves, raw",
+        "category": "Nut and Seed Products",
+        "fdcId": 2346394,
+        "grams": 30
+      },
+      {
+        "food": "Applesauce, unsweetened, with added vitamin C",
+        "category": "Fruits and Fruit Juices",
+        "fdcId": 2346414,
+        "grams": 60
+      },
+      {
+        "food": "Yogurt, Greek, plain, nonfat",
+        "category": "Dairy and Egg Products",
+        "fdcId": 330137,
+        "grams": 100
+      }
+    ],
+    "steps": [
+      "Cut two apples in half and remove the cores. Arrange cut side up in a small baking dish.",
+      "Mix the oats, chopped walnuts and applesauce. Press into the apple cavities and spoon a little water into the dish.",
+      "Bake at 190°C for 25–35 minutes until tender. Serve warm with Greek yogurt."
+    ]
+  },
+  {
+    "name": "Strawberry ricotta toast with pistachios",
+    "portions": 2,
+    "ingredients": [
+      {
+        "food": "Bread, 100% whole wheat, commercial",
+        "category": "Baked Products",
+        "fdcId": 2758994,
+        "grams": 100
+      },
+      {
+        "food": "Cheese, ricotta, whole milk",
+        "category": "Dairy and Egg Products",
+        "fdcId": 746766,
+        "grams": 120
+      },
+      {
+        "food": "Strawberries, raw",
+        "category": "Fruits and Fruit Juices",
+        "fdcId": 2346409,
+        "grams": 160
+      },
+      {
+        "food": "Nuts, pistachio nuts, raw",
+        "category": "Nut and Seed Products",
+        "fdcId": 2515379,
+        "grams": 20
+      }
+    ],
+    "steps": [
+      "Chop the strawberries. Mash half of them with a fork and mix with the remaining pieces.",
+      "Toast the bread. Whip the ricotta with a spoon and spread it over the toast.",
+      "Spoon the berries on top and sprinkle with chopped pistachios."
+    ]
+  },
+  {
+    "name": "Banana and almond frozen bites",
+    "portions": 4,
+    "ingredients": [
+      {
+        "food": "Bananas, ripe and slightly ripe, raw",
+        "category": "Fruits and Fruit Juices",
+        "fdcId": 1105314,
+        "grams": 240
+      },
+      {
+        "food": "Almond butter, creamy",
+        "category": "Nut and Seed Products",
+        "fdcId": 2262074,
+        "grams": 60
+      },
+      {
+        "food": "Brown rice, puffed",
+        "category": "Cereal Grains and Pasta",
+        "fdcId": 2779256,
+        "grams": 24
+      },
+      {
+        "food": "Flaxseed, ground",
+        "category": "Nut and Seed Products",
+        "fdcId": 2262075,
+        "grams": 8
+      }
+    ],
+    "steps": [
+      "Slice the peeled bananas into an even number of thick coins. Lightly crush the puffed brown rice and mix with the flaxseed.",
+      "Spread the almond butter on half the coins. Sandwich with the remaining coins and roll the exposed edges in the rice mixture.",
+      "Freeze on a lined tray for 2 hours. Let the bites soften for 5 minutes before serving."
+    ]
+  },
+  {
+    "name": "Carrot and white bean dip with tortilla chips",
+    "portions": 4,
+    "ingredients": [
+      {
+        "food": "Carrots, mature, raw",
+        "category": "Vegetables and Vegetable Products",
+        "fdcId": 2258586,
+        "grams": 220
+      },
+      {
+        "food": "Beans, cannellini, canned, sodium added, drained and rinsed",
+        "category": "Legumes and Legume Products",
+        "fdcId": 2644287,
+        "grams": 240
+      },
+      {
+        "food": "Sesame butter, creamy",
+        "category": "Nut and Seed Products",
+        "fdcId": 2262073,
+        "grams": 30
+      },
+      {
+        "food": "Garlic, raw",
+        "category": "Vegetables and Vegetable Products",
+        "fdcId": 1104647,
+        "grams": 4
+      },
+      {
+        "food": "Tortilla, corn, shelf stable",
+        "category": "Baked Products",
+        "fdcId": 2758997,
+        "grams": 120
+      },
+      {
+        "food": "Orange juice, no pulp, not fortified, not from concentrate, refrigerated",
+        "category": "Fruits and Fruit Juices",
+        "fdcId": 2003597,
+        "grams": 40
+      }
+    ],
+    "steps": [
+      "Slice the carrots and steam with the peeled garlic for 12–15 minutes until soft.",
+      "Cut the corn tortillas into wedges. Bake in a single layer at 190°C for 8–12 minutes until crisp, turning once.",
+      "Blend the carrots and garlic with drained beans, sesame butter and orange juice. Loosen with a spoonful of water if needed and serve with the chips."
+    ]
+  },
+  {
+    "name": "Mango and raspberry yogurt bark",
+    "portions": 4,
+    "ingredients": [
+      {
+        "food": "Yogurt, Greek, plain, whole milk",
+        "category": "Dairy and Egg Products",
+        "fdcId": 2259794,
+        "grams": 400
+      },
+      {
+        "food": "Mango, Ataulfo, peeled, raw",
+        "category": "Fruits and Fruit Juices",
+        "fdcId": 2710834,
+        "grams": 180
+      },
+      {
+        "food": "Raspberries, raw",
+        "category": "Fruits and Fruit Juices",
+        "fdcId": 2346410,
+        "grams": 100
+      },
+      {
+        "food": "Nuts, almonds, whole, raw",
+        "category": "Nut and Seed Products",
+        "fdcId": 2346393,
+        "grams": 40
+      }
+    ],
+    "steps": [
+      "Line a small tray with parchment. Spread the yogurt about 1 cm thick.",
+      "Puree the mango and swirl it into the yogurt. Scatter with raspberries and chopped almonds.",
+      "Freeze flat for at least 4 hours. Break into pieces and serve straight from the freezer."
+    ]
+  }
+]

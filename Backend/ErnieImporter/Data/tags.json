@@ -1,0 +1,57 @@
+[
+  {
+    "name": "Breakfast",
+    "recipes": [
+      "Fig and walnut Greek yogurt bowls",
+      "Blueberry and peanut butter overnight oats",
+      "Banana oat pancakes with raspberry yogurt",
+      "Tomato and feta eggs on toast",
+      "Pear and almond breakfast bulgur",
+      "Mango and kiwi chia cups"
+    ]
+  },
+  {
+    "name": "Lunch",
+    "recipes": [
+      "Chickpea salad with feta and olives",
+      "Tuna and white bean mustard wraps",
+      "Chicken and hummus crunch wraps",
+      "Roasted beet and orange farro salad",
+      "Black bean and avocado tacos",
+      "Crispy mushroom and mozzarella melts"
+    ]
+  },
+  {
+    "name": "Dinner",
+    "recipes": [
+      "Lentil and bulgur pilaf with browned onions",
+      "Smoky skillet eggplant spaghetti",
+      "Sweet potatoes with black beans and avocado",
+      "Creamy cauliflower and cannellini soup",
+      "Peanut noodles with broccoli and red pepper",
+      "Tomato rice with spinach and chickpeas",
+      "Salmon with asparagus and mustard yogurt",
+      "Chicken and pepper bulgur bowls",
+      "Beef and rice stuffed peppers",
+      "Cod baked with tomatoes and green olives",
+      "Turkey and kidney bean skillet chili",
+      "Shrimp spaghetti with blistered tomatoes"
+    ]
+  },
+  {
+    "name": "Snack",
+    "recipes": [
+      "Cucumber hummus boats with toasted seeds",
+      "Strawberry ricotta toast with pistachios",
+      "Banana and almond frozen bites",
+      "Carrot and white bean dip with tortilla chips"
+    ]
+  },
+  {
+    "name": "Dessert",
+    "recipes": [
+      "Baked apples with walnut oat crumble",
+      "Mango and raspberry yogurt bark"
+    ]
+  }
+]

@@ -1,0 +1,187 @@
+[
+  {
+    "name": "Milk",
+    "foods": [
+      {
+        "food": "Cheese, cheddar",
+        "category": "Dairy and Egg Products",
+        "presence": "contains"
+      },
+      {
+        "food": "Cheese, feta, whole milk, crumbled",
+        "category": "Dairy and Egg Products",
+        "presence": "contains"
+      },
+      {
+        "food": "Cheese, mozzarella, low moisture, part-skim",
+        "category": "Dairy and Egg Products",
+        "presence": "contains"
+      },
+      {
+        "food": "Cheese, ricotta, whole milk",
+        "category": "Dairy and Egg Products",
+        "presence": "contains"
+      },
+      {
+        "food": "Cream cheese, full fat, block",
+        "category": "Dairy and Egg Products",
+        "presence": "contains"
+      },
+      {
+        "food": "Yogurt, Greek, plain, nonfat",
+        "category": "Dairy and Egg Products",
+        "presence": "contains"
+      },
+      {
+        "food": "Yogurt, Greek, plain, whole milk",
+        "category": "Dairy and Egg Products",
+        "presence": "contains"
+      }
+    ]
+  },
+  {
+    "name": "Egg",
+    "foods": [
+      {
+        "food": "Eggs, Grade A, Large, egg whole",
+        "category": "Dairy and Egg Products",
+        "presence": "contains"
+      }
+    ]
+  },
+  {
+    "name": "Fish",
+    "foods": [
+      {
+        "food": "Fish, cod, Atlantic, wild caught, raw",
+        "category": "Finfish and Shellfish Products",
+        "presence": "contains"
+      },
+      {
+        "food": "Fish, salmon, Atlantic, farm raised, raw",
+        "category": "Finfish and Shellfish Products",
+        "presence": "contains"
+      },
+      {
+        "food": "Fish, tuna, light, canned in water, drained solids",
+        "category": "Finfish and Shellfish Products",
+        "presence": "contains"
+      }
+    ]
+  },
+  {
+    "name": "Crustaceans",
+    "foods": [
+      {
+        "food": "Crustaceans, shrimp, farm raised, raw",
+        "category": "Finfish and Shellfish Products",
+        "presence": "contains"
+      }
+    ]
+  },
+  {
+    "name": "Peanuts",
+    "foods": [
+      {
+        "food": "Peanut butter, creamy",
+        "category": "Legumes and Legume Products",
+        "presence": "contains"
+      },
+      {
+        "food": "Peanuts, raw",
+        "category": "Legumes and Legume Products",
+        "presence": "contains"
+      }
+    ]
+  },
+  {
+    "name": "Tree nuts",
+    "foods": [
+      {
+        "food": "Almond butter, creamy",
+        "category": "Nut and Seed Products",
+        "presence": "contains"
+      },
+      {
+        "food": "Almond milk, unsweetened, plain, refrigerated",
+        "category": "Beverages",
+        "presence": "contains"
+      },
+      {
+        "food": "Nuts, almonds, whole, raw",
+        "category": "Nut and Seed Products",
+        "presence": "contains"
+      },
+      {
+        "food": "Nuts, pine nuts, raw",
+        "category": "Nut and Seed Products",
+        "presence": "contains"
+      },
+      {
+        "food": "Nuts, pistachio nuts, raw",
+        "category": "Nut and Seed Products",
+        "presence": "contains"
+      },
+      {
+        "food": "Nuts, walnuts, English, halves, raw",
+        "category": "Nut and Seed Products",
+        "presence": "contains"
+      }
+    ]
+  },
+  {
+    "name": "Wheat",
+    "foods": [
+      {
+        "food": "Bread, 100% whole wheat, commercial",
+        "category": "Baked Products",
+        "presence": "contains"
+      },
+      {
+        "food": "Bulgur, dry, raw",
+        "category": "Cereal Grains and Pasta",
+        "presence": "contains"
+      },
+      {
+        "food": "Farro, pearled, dry, raw",
+        "category": "Cereal Grains and Pasta",
+        "presence": "contains"
+      },
+      {
+        "food": "Pasta, dry, enriched, spaghetti",
+        "category": "Cereal Grains and Pasta",
+        "presence": "contains"
+      },
+      {
+        "food": "Pasta, dry, whole grain, spaghetti",
+        "category": "Cereal Grains and Pasta",
+        "presence": "contains"
+      },
+      {
+        "food": "Tortilla, wheat flour, shelf stable",
+        "category": "Baked Products",
+        "presence": "contains"
+      }
+    ]
+  },
+  {
+    "name": "Soy",
+    "foods": [
+      {
+        "food": "Soy milk, unsweetened, plain, shelf stable",
+        "category": "Legumes and Legume Products",
+        "presence": "contains"
+      }
+    ]
+  },
+  {
+    "name": "Sesame",
+    "foods": [
+      {
+        "food": "Sesame butter, creamy",
+        "category": "Nut and Seed Products",
+        "presence": "contains"
+      }
+    ]
+  }
+]
