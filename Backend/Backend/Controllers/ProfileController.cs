@@ -76,12 +76,16 @@ namespace Backend.Controllers
             NutritionProfile profile,
             NutritionProfileDto request)
         {
-            profile.DailyCaloriesTarget = request.DailyCaloriesTarget;
-            profile.DailyProteinsTargetG = request.DailyProteinsTargetG;
-            profile.DailyFatsTargetG = request.DailyFatsTargetG;
-            profile.DailyCarbohydratesTargetG = request.DailyCarbohydratesTargetG;
+            profile.DailyCaloriesTarget = NormalizeTarget(request.DailyCaloriesTarget);
+            profile.DailyProteinsTargetG = NormalizeTarget(request.DailyProteinsTargetG);
+            profile.DailyFatsTargetG = NormalizeTarget(request.DailyFatsTargetG);
+            profile.DailyCarbohydratesTargetG = NormalizeTarget(request.DailyCarbohydratesTargetG);
             profile.MealsPerDay = request.MealsPerDay;
         }
+
+        // Match PostgreSQL numeric(10,2) before returning the saved profile.
+        private static decimal NormalizeTarget(decimal? value) =>
+            decimal.Round(value ?? 0m, 2, MidpointRounding.AwayFromZero);
 
         private static NutritionProfileDto ToDto(NutritionProfile profile)
         {
@@ -91,6 +95,6 @@ namespace Backend.Controllers
                 profile.DailyFatsTargetG ?? 0,
                 profile.DailyCarbohydratesTargetG ?? 0,
                 profile.MealsPerDay);
-            }
+        }
     }
 }

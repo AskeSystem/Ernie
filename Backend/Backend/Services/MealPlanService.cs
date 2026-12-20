@@ -173,9 +173,10 @@ public sealed class MealPlanService(ApplicationDbContext db)
     private static BadRequestObjectResult MissingProfile() =>
         new("Create a nutrition profile and set mealsPerDay between 1 and 6.");
 
+    // Older profiles can still have NULL targets. Use the same defaults as GET /api/profile.
     private static NutritionTargets Targets(NutritionProfile profile) =>
-        new(profile.DailyCaloriesTarget, profile.DailyProteinsTargetG,
-            profile.DailyCarbohydratesTargetG, profile.DailyFatsTargetG);
+        new(profile.DailyCaloriesTarget ?? 0m, profile.DailyProteinsTargetG ?? 0m,
+            profile.DailyCarbohydratesTargetG ?? 0m, profile.DailyFatsTargetG ?? 0m);
 
     private static MealPlanDto Overview(DateOnly date, List<Meal> meals, NutritionTargets targets,
         Guid? version = null, int? id = null, DateTime? savedAt = null)
