@@ -92,7 +92,6 @@ namespace Backend.Controllers
                 return NotFound();
             }
 
-            var previousRecipeId = serving.RecipeId;
             var error = await Apply(serving, request, ct);
             if (error is not null)
             {
@@ -100,8 +99,6 @@ namespace Backend.Controllers
             }
 
             await _db.SaveChangesAsync(ct);
-            if (previousRecipeId != serving.RecipeId)
-                await RemoveUnusedRecipe(previousRecipeId, ct);
             await transaction.CommitAsync(ct);
             return NoContent();
         }
@@ -110,25 +107,9 @@ namespace Backend.Controllers
         [HttpDelete("{id:long}")]
         public async Task<IActionResult> Delete(long id, CancellationToken ct)
         {
-            await using var transaction = await _db.Database.BeginTransactionAsync(ct);
-            var serving = await MyServings.SingleOrDefaultAsync(s => s.Id == id, ct);
-            if (serving is null)
-            {
-                return NotFound();
-            }
-
-            _db.Servings.Remove(serving);
-            await _db.SaveChangesAsync(ct);
-            await RemoveUnusedRecipe(serving.RecipeId, ct);
-            await transaction.CommitAsync(ct);
-            return NoContent();
+            var deleted = await MyServings.Where(s => s.Id == id).ExecuteDeleteAsync(ct);
+            return deleted == 0 ? NotFound() : NoContent();
         }
-
-        // A deleted recipe only needs a row while a saved serving still references its ID.
-        private Task RemoveUnusedRecipe(long recipeId, CancellationToken ct) =>
-            _db.Recipes.Where(r => r.Id == recipeId && r.OwnerId == CurrentUserId &&
-                !r.Ingredients.Any() && !_db.Servings.Any(s => s.RecipeId == r.Id))
-                .ExecuteDeleteAsync(ct);
 
         private async Task<ActionResult?> Apply(Serving serving, ServingRequest request, CancellationToken ct)
         {
@@ -147,6 +128,11 @@ namespace Backend.Controllers
             if (serving.Id != 0 && serving.RecipeId == request.RecipeId && serving.PortionsConsumed == request.PortionsConsumed)
             {
                 return null;
+            }
+
+            if (request.RecipeId is null)
+            {
+                return BadRequest("Select a recipe to create a serving or change its portions.");
             }
 
             var recipe = await RecipeFields.ActiveRecipes(_db).AsNoTracking().Include(r => r.Ingredients).ThenInclude(i => i.Food)
@@ -173,12 +159,12 @@ namespace Backend.Controllers
     }
 
     public sealed record ServingRequest(
-        long RecipeId,
+        long? RecipeId,
         [Range(typeof(decimal), "0.001", "9999999.999", ParseLimitsInInvariantCulture = true)] decimal PortionsConsumed,
         DateTimeOffset? ServingTime = null,
         [Range(1, short.MaxValue)] short ServingOrder = 1);
 
-    public sealed record ServingDto(long Id, long RecipeId, DateTime ServingTime, short ServingOrder,
+    public sealed record ServingDto(long Id, long? RecipeId, DateTime ServingTime, short ServingOrder,
         decimal PortionsConsumed, decimal ServingCaloriesKcal, decimal ServingProteinsG,
         decimal ServingFatsG, decimal ServingCarbohydratesG);
 }

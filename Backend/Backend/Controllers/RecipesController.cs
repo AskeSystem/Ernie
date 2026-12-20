@@ -122,25 +122,18 @@ namespace Backend.Controllers
         public async Task<IActionResult> Delete(long id, CancellationToken ct)
         {
             await using var tx = await _db.Database.BeginTransactionAsync(IsolationLevel.Serializable, ct);
-            var recipe = await MyRecipes.SingleOrDefaultAsync(r => r.Id == id, ct);
+            // Also allow the owner to finish deleting a legacy row with no ingredients.
+            var recipe = await _db.Recipes.SingleOrDefaultAsync(r => r.Id == id && r.OwnerId == CurrentUserId, ct);
             if (recipe is null)
             {
                 return NotFound();
             }
 
-            var links = await _db.RecipeTags.Where(t => t.RecipeId == id).ToListAsync(ct);
-            var removed = links.Select(t => t.TagId).ToArray();
-            if (await _db.Servings.AnyAsync(s => s.RecipeId == id, ct))
-            {
-                // Keep the recipe ID for historical servings, but release all food and tag links.
-                await _db.Ingredients.Where(i => i.RecipeId == id).ExecuteDeleteAsync(ct);
-                _db.RecipeTags.RemoveRange(links);
-            }
-            else
-            {
-                _db.Recipes.Remove(recipe);
-            }
+            var removed = await _db.RecipeTags.Where(t => t.RecipeId == id)
+                .Select(t => t.TagId).ToArrayAsync(ct);
 
+            // PostgreSQL cascades the links and sets only the serving's recipe reference to NULL.
+            _db.Recipes.Remove(recipe);
             await _db.SaveChangesAsync(ct);
             await DeleteUnused(removed, ct);
             await tx.CommitAsync(ct);
@@ -202,17 +195,18 @@ namespace Backend.Controllers
 
             if (names.Count > 0)
             {
+                // Prefer the user's spelling. A global tag is reusable only on an exact match.
+                var myTags = VisibleTags;
                 var matches = await TagNames.DistinctInputs(_db, names.ToArray())
                     .Select(name => new
                     {
                         Name = name,
-                        TagId = _db.Tags.Where(t => t.Name.ToLower() == name.ToLower())
+                        TagId = myTags.Where(t => t.Name.ToLower() == name.ToLower())
                             .OrderByDescending(t => requestedIds.Contains(t.Id))
-                            .ThenByDescending(t => _db.RecipeTags.Any(link =>
-                                link.TagId == t.Id && link.Recipe.OwnerId == CurrentUserId))
                             .ThenBy(t => t.Id)
                             .Select(t => (int?)t.Id)
                             .FirstOrDefault()
+                            ?? _db.Tags.Where(t => t.Name == name).Select(t => (int?)t.Id).FirstOrDefault()
                     })
                     .ToListAsync(ct);
 
@@ -403,7 +397,7 @@ namespace Backend.Controllers
             return db.Model.FindEntityType(typeof(Recipe))?.FindProperty(name)?.ClrType == typeof(T);
         }
 
-        // BR-14 requires an ingredient. Rows kept only for serving history have no ingredients.
+        // BR-14 excludes legacy recipes without ingredients from the active collection.
         public static IQueryable<Recipe> ActiveRecipes(ApplicationDbContext db)
             => db.Recipes.Where(r => r.Ingredients.Any());
     }

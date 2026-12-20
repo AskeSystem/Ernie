@@ -480,7 +480,7 @@ namespace Backend.Migrations
                         .HasColumnType("numeric(10,3)")
                         .HasColumnName("portions_consumed");
 
-                    b.Property<long>("RecipeId")
+                    b.Property<long?>("RecipeId")
                         .HasColumnType("bigint")
                         .HasColumnName("recipe_id");
 
@@ -774,8 +774,7 @@ namespace Backend.Migrations
                     b.HasOne("Backend.Models.Recipe", "Recipe")
                         .WithMany()
                         .HasForeignKey("RecipeId")
-                        .OnDelete(DeleteBehavior.SetNull)
-                        .IsRequired();
+                        .OnDelete(DeleteBehavior.SetNull);
 
                     b.HasOne("Backend.Models.User", "User")
                         .WithMany()

@@ -65,11 +65,12 @@ namespace Backend.Controllers
             }
 
             var name = request.Name.Trim();
+            // Ignore case within this collection only. Sharing requires identical spelling.
             var tag = await TagNames.Matching(_db, name)
-                .OrderByDescending(t => MyLinks.Any(link => link.TagId == t.Id))
-                .ThenBy(t => t.Id).FirstOrDefaultAsync(ct);
-            var inCollection = tag is not null && await MyLinks.AnyAsync(link => link.TagId == tag.Id, ct);
-            tag ??= new Tag { Name = name };
+                .Where(t => MyLinks.Any(link => link.TagId == t.Id))
+                .OrderBy(t => t.Id).FirstOrDefaultAsync(ct);
+            var inCollection = tag is not null;
+            tag ??= await _db.Tags.SingleOrDefaultAsync(t => t.Name == name, ct) ?? new Tag { Name = name };
 
             if (!inCollection || !await MyLinks.AnyAsync(link => link.TagId == tag.Id && link.RecipeId == request.RecipeId, ct))
             {
@@ -106,8 +107,7 @@ namespace Backend.Controllers
             }
 
             // The current schema shares name rows. Move only this user's links when the old or new name is shared.
-            var target = await matches.Where(t => t.Id != id).OrderByDescending(t => t.Name == name)
-                .ThenBy(t => t.Id).FirstOrDefaultAsync(ct);
+            var target = await _db.Tags.SingleOrDefaultAsync(t => t.Name == name, ct);
             var shared = await _db.RecipeTags.AnyAsync(t => t.TagId == id && t.Recipe.OwnerId != CurrentUserId, ct);
             if (target is null && !shared)
             {

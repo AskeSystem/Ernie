@@ -5,8 +5,8 @@ public sealed class Serving
     public long Id { get; set; }
     public DateTime ServingTime { get; set; }
     public short ServingOrder { get; set; } = 1;
-    public long RecipeId { get; set; }
-    public Recipe Recipe { get; set; } = null!;
+    public long? RecipeId { get; set; }
+    public Recipe? Recipe { get; set; }
     public int UserId { get; set; }
     public User User { get; set; } = null!;
     public decimal PortionsConsumed { get; set; }
