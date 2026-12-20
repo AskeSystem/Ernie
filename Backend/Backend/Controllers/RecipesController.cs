@@ -65,7 +65,7 @@ namespace Backend.Controllers
                 OwnerId = CurrentUserId
             };
             _db.Recipes.Add(recipe);
-            var tagError = await ApplyTags(recipe, [], request.Tags, ct);
+            var tagError = await ApplyTags(recipe, [], request.Tags ?? [], ct);
             if (tagError is not null)
             {
                 return BadRequest(tagError);
@@ -100,10 +100,12 @@ namespace Backend.Controllers
             }
 
             var tags = await _db.RecipeTags.Where(t => t.RecipeId == id).ToListAsync(ct);
-            var tagError = await ApplyTags(recipe, tags, request.Tags, ct);
-            if (tagError is not null)
+            // Omit tags to keep the current selection, or send [] to clear it.
+            if (request.Tags is not null)
             {
-                return BadRequest(tagError);
+                var tagError = await ApplyTags(recipe, tags, request.Tags, ct);
+                if (tagError is not null)
+                    return BadRequest(tagError);
             }
 
             var removed = tags.Where(link => _db.Entry(link).State == EntityState.Deleted)
@@ -130,12 +132,8 @@ namespace Backend.Controllers
             var removed = links.Select(t => t.TagId).ToArray();
             if (await _db.Servings.AnyAsync(s => s.RecipeId == id, ct))
             {
-                if (!RecipeFields.IsMapped<DateTime?>(_db, RecipeFields.ArchivedAt))
-                {
-                    return Conflict("A saved serving still references this recipe. This backend has no archive field.");
-                }
-
-                _db.Entry(recipe).Property<DateTime?>(RecipeFields.ArchivedAt).CurrentValue = DateTime.UtcNow;
+                // Keep the recipe ID for historical servings, but release all food and tag links.
+                await _db.Ingredients.Where(i => i.RecipeId == id).ExecuteDeleteAsync(ct);
                 _db.RecipeTags.RemoveRange(links);
             }
             else
@@ -367,7 +365,7 @@ namespace Backend.Controllers
         [Required] string Instructions,
         [Range(1, int.MaxValue)] int Servings,
         [Required, MinLength(1)] List<IngredientRequest> Ingredients,
-        [Required] List<JsonElement> Tags,
+        List<JsonElement>? Tags = null,
         string? Description = null,
         [Range(0, int.MaxValue)] int? PreparationTime = null);
 
@@ -399,34 +397,19 @@ namespace Backend.Controllers
     {
         public const string Description = "Description";
         public const string PreparationTime = "PreparationTime";
-        public const string ArchivedAt = "ArchivedAt";
 
         public static bool IsMapped<T>(ApplicationDbContext db, string name)
         {
             return db.Model.FindEntityType(typeof(Recipe))?.FindProperty(name)?.ClrType == typeof(T);
         }
 
+        // BR-14 requires an ingredient. Rows kept only for serving history have no ingredients.
         public static IQueryable<Recipe> ActiveRecipes(ApplicationDbContext db)
-        {
-            if (IsMapped<DateTime?>(db, ArchivedAt))
-            {
-                return db.Recipes.Where(r => EF.Property<DateTime?>(r, ArchivedAt) == null);
-            }
-            return db.Recipes;
-        }
+            => db.Recipes.Where(r => r.Ingredients.Any());
     }
 
     internal static class RecipeNutrition
     {
-        internal static Nutrients Total(Recipe recipe)
-        {
-            var total = new NutritionData();
-            foreach (var ingredient in recipe.Ingredients)
-            {
-                total += ingredient.Food.GetNutritionData().PerGrams(ingredient.QuantityG);
-            }
-
-            return Nutrients.From(total);
-        }
+        internal static Nutrients Total(Recipe recipe) => Nutrients.From(recipe.GetNutritionData());
     }
 }

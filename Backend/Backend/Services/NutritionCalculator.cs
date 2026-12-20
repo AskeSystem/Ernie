@@ -1,6 +1,5 @@
 using Backend.Controllers;
 using Backend.Models;
-using Backend.DTO;
 
 namespace Backend.Services;
 
@@ -11,9 +10,6 @@ internal static class NutritionCalculator
         var total = RecipeNutrition.Total(recipe);
         return new(total.CaloriesKcal, total.ProteinsG, total.CarbohydratesG, total.FatsG);
     }
-
-    public static Nutrition CalculateRecipe(IngredientInput[] ingredients, Dictionary<long, Nutrition> foods) =>
-        Sum(ingredients.Select(i => CalculateMeal(foods[i.FoodId], i.Grams / 100m)));
 
     public static Nutrition CalculatePerPortion(Nutrition total, int portions) =>
         new(total.Calories / portions, total.Protein / portions,

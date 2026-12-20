@@ -3,7 +3,7 @@ using Backend.Models;
 
 namespace Backend.DTO;
 
-// Optional inputs for clients that generate a draft from their own collection.
+// Older clients can narrow the selection by recipe ID. Profile and nutrition come from the server.
 public sealed record GenerateMealPlanRequest(
     NutritionProfileInput? Profile = null, RecipeInput[]? Recipes = null, FoodInput[]? Foods = null);
 

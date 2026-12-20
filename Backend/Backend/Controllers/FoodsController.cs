@@ -3,7 +3,6 @@ using System.Data;
 using System.Text.Json.Serialization;
 using Backend.Data;
 using Backend.Models;
-using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 
@@ -68,7 +67,7 @@ namespace Backend.Controllers
         }
 
         // POST: /api/foods
-        [Authorize(Roles = CatalogRoles)]
+        [CatalogAdmin]
         [HttpPost]
         public async Task<ActionResult<FoodDto>> Create(FoodRequest request, CancellationToken ct)
         {
@@ -88,7 +87,7 @@ namespace Backend.Controllers
         }
 
         // PUT: /api/foods/{id}
-        [Authorize(Roles = CatalogRoles)]
+        [CatalogAdmin]
         [HttpPut("{id:long}")]
         public async Task<IActionResult> Update(long id, FoodRequest request, CancellationToken ct)
         {
@@ -111,7 +110,7 @@ namespace Backend.Controllers
         }
 
         // DELETE: /api/foods/{id}
-        [Authorize(Roles = CatalogRoles)]
+        [CatalogAdmin]
         [HttpDelete("{id:long}")]
         public async Task<IActionResult> Delete(long id, CancellationToken ct)
         {

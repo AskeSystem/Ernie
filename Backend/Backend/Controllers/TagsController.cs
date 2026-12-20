@@ -65,17 +65,21 @@ namespace Backend.Controllers
             }
 
             var name = request.Name.Trim();
-            var matches = TagNames.Matching(_db, name);
-            if (await matches.AnyAsync(t => MyLinks.Any(link => link.TagId == t.Id), ct))
+            var tag = await TagNames.Matching(_db, name)
+                .OrderByDescending(t => MyLinks.Any(link => link.TagId == t.Id))
+                .ThenBy(t => t.Id).FirstOrDefaultAsync(ct);
+            var inCollection = tag is not null && await MyLinks.AnyAsync(link => link.TagId == tag.Id, ct);
+            tag ??= new Tag { Name = name };
+
+            if (!inCollection || !await MyLinks.AnyAsync(link => link.TagId == tag.Id && link.RecipeId == request.RecipeId, ct))
             {
-                return Conflict("That tag already exists in your collection.");
+                _db.RecipeTags.Add(new RecipeTag { RecipeId = request.RecipeId, Tag = tag });
+                await _db.SaveChangesAsync(ct);
             }
 
-            var tag = await matches.OrderBy(t => t.Id).FirstOrDefaultAsync(ct) ?? new Tag { Name = name };
-            _db.RecipeTags.Add(new RecipeTag { RecipeId = request.RecipeId, Tag = tag });
-            await _db.SaveChangesAsync(ct);
             await tx.CommitAsync(ct);
-            return CreatedAtAction(nameof(Get), new { tag.Id }, new NamedItem<int>(tag.Id, tag.Name));
+            var result = new NamedItem<int>(tag.Id, tag.Name);
+            return inCollection ? Ok(result) : CreatedAtAction(nameof(Get), new { tag.Id }, result);
         }
 
         // PUT: /api/tags/{id}
@@ -102,16 +106,12 @@ namespace Backend.Controllers
             }
 
             // The current schema shares name rows. Move only this user's links when the old or new name is shared.
-            // Prefer an existing variant over this row if legacy data contains both spellings.
-            var target = await matches.OrderBy(t => t.Id == id).ThenBy(t => t.Id).FirstOrDefaultAsync(ct);
+            var target = await matches.Where(t => t.Id != id).OrderByDescending(t => t.Name == name)
+                .ThenBy(t => t.Id).FirstOrDefaultAsync(ct);
             var shared = await _db.RecipeTags.AnyAsync(t => t.TagId == id && t.Recipe.OwnerId != CurrentUserId, ct);
-            if (target?.Id == id || (target is null && !shared))
+            if (target is null && !shared)
             {
-                // A shared tag keeps its spelling for the other owners.
-                if (!shared)
-                {
-                    tag.Name = name;
-                }
+                tag.Name = name;
                 target = tag;
             }
             else

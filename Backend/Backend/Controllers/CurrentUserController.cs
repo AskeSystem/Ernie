@@ -18,14 +18,8 @@ namespace Backend.Controllers
         [NonAction]
         public override async Task OnActionExecutionAsync(ActionExecutingContext context, ActionExecutionDelegate next)
         {
-            if (User.IsInRole("Administrator") || User.IsInRole("Admin"))
-            {
-                context.Result = Forbid();
-                return;
-            }
-
             var owner = await ApplicationUsers.ResolveAsync(_database, User, context.HttpContext.RequestAborted);
-            if (owner is null)
+            if (owner is null || ApplicationUsers.IsAdmin(owner))
             {
                 context.Result = Forbid();
                 return;

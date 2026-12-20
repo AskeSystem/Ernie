@@ -1,6 +1,5 @@
 using System.ComponentModel.DataAnnotations;
 using Backend.Data;
-using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 
@@ -51,7 +50,7 @@ namespace Backend.Controllers
             return Ok(ToDto(item));
         }
 
-        [Authorize(Roles = CatalogRoles)]
+        [CatalogAdmin]
         [HttpPost]
         public virtual async Task<ActionResult<NamedItem<TKey>>> Create(NameRequest request, CancellationToken ct)
         {
@@ -68,7 +67,7 @@ namespace Backend.Controllers
             return CreatedAtAction(nameof(Get), new { dto.Id }, dto);
         }
 
-        [Authorize(Roles = CatalogRoles)]
+        [CatalogAdmin]
         [HttpPut("{id}")]
         public virtual async Task<IActionResult> Update(TKey id, NameRequest request, CancellationToken ct)
         {
@@ -89,7 +88,7 @@ namespace Backend.Controllers
             return NoContent();
         }
 
-        [Authorize(Roles = CatalogRoles)]
+        [CatalogAdmin]
         [HttpDelete("{id}")]
         public virtual async Task<IActionResult> Delete(TKey id, CancellationToken ct)
         {

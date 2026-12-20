@@ -6,16 +6,33 @@ namespace Backend.Data;
 
 internal static class ApplicationUsers
 {
-    // The unique Supabase UUID also covers concurrent logins and first requests.
-    internal static Task SyncAsync(ApplicationDbContext db, Guid subject, string email, CancellationToken ct,
+    internal static bool IsAdmin(User? user) =>
+        string.Equals(user?.Role, "Admin", StringComparison.OrdinalIgnoreCase) ||
+        string.Equals(user?.Role, "Administrator", StringComparison.OrdinalIgnoreCase);
+
+    internal static async Task SyncAsync(ApplicationDbContext db, Guid subject, string email, CancellationToken ct,
         bool updateEmail = false)
     {
-        return db.Database.ExecuteSqlInterpolatedAsync($"""
+        await using var tx = await db.Database.BeginTransactionAsync(ct);
+        var created = await db.Database.ExecuteSqlInterpolatedAsync($"""
             INSERT INTO public.users (supabase_user_id, login, role)
             VALUES ({subject}, {email}, 'User')
-            ON CONFLICT (supabase_user_id) DO UPDATE SET login = EXCLUDED.login
-            WHERE {updateEmail} AND users.login IS DISTINCT FROM EXCLUDED.login
+            ON CONFLICT (supabase_user_id) DO NOTHING
             """, ct);
+
+        // Only the request that created this UUID may add samples, even on parallel logins.
+        if (created == 1)
+        {
+            var userId = await db.Users.Where(u => u.SupabaseUserId == subject).Select(u => u.Id).SingleAsync(ct);
+            await SampleRecipes.CopyAsync(db, userId, ct);
+        }
+        else if (updateEmail)
+        {
+            await db.Users.Where(u => u.SupabaseUserId == subject && u.Login != email)
+                .ExecuteUpdateAsync(set => set.SetProperty(u => u.Login, email), ct);
+        }
+
+        await tx.CommitAsync(ct);
     }
 
     // A verified token can belong to a user who signed up before synchronization was added.

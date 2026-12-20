@@ -3,6 +3,7 @@ using System.Text.Json;
 using System.Text.Json.Serialization;
 using Backend.Data;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
 using Npgsql;
 
 namespace Backend.Controllers;
@@ -48,7 +49,7 @@ internal static class SupabaseResponse
         // A repeated signup can return a masked user with a random ID and no identities.
         if (signup && !hasSession && user?.Identities is { Length: 0 })
         {
-            return result;
+            return new ConflictObjectResult("Registration could not be completed. Try signing in or resetting your password.");
         }
 
         var email = user?.Email?.Trim();
@@ -62,7 +63,7 @@ internal static class SupabaseResponse
             // Only a fresh Supabase session can change an existing login. Never copy a role from metadata.
             await ApplicationUsers.SyncAsync(db, user.Id, email, ct, updateEmail: hasSession);
         }
-        catch (Exception ex) when (ex is NpgsqlException or TimeoutException)
+        catch (Exception ex) when (ex is NpgsqlException or TimeoutException or DbUpdateException)
         {
             return new ObjectResult("Supabase accepted the request, but the application account could not be saved. " +
                 "Sign in again when the database is available.")

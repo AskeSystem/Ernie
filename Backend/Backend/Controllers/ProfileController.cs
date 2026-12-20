@@ -49,9 +49,9 @@ namespace Backend.Controllers
         private async Task<ActionResult<NutritionProfileDto>> Save(
             NutritionProfileDto request, bool createOnly, CancellationToken ct)
         {
-            if (request.MealsPerDay == 0)
+            if (request.MealsPerDay is < 1 or > 6)
             {
-                return BadRequest("Meals per day must be positive.");
+                return BadRequest("Meals per day must be between 1 and 6.");
             }
 
             var profile = await _db.NutritionProfiles.SingleOrDefaultAsync(p => p.OwnerId == CurrentUserId, ct);

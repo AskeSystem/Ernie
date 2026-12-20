@@ -28,30 +28,26 @@ public sealed class MealPlanService(ApplicationDbContext db)
     public async Task<ActionResult<MealPlanDto>> Generate(int userId, DateOnly date,
         GenerateMealPlanRequest? request, CancellationToken ct)
     {
+        var current = await GetProfile(userId, ct);
+        if (current is null) return MissingProfile();
+
+        // Older clients send a full draft. Only use it to narrow the user's saved collection.
+        long[]? selected = null;
         if (request is not null and not { Profile: null, Recipes: null, Foods: null })
         {
             if (request.Profile is null || request.Recipes is null || request.Foods is null)
                 return new BadRequestObjectResult("Supply profile, recipes and foods together or leave the body empty.");
-
-            var profile = request.Profile;
-            if (profile.Targets is not { Calories: >= 0, Protein: >= 0, Carbohydrates: >= 0, Fat: >= 0 })
+            if (request.Profile.Targets is not { Calories: >= 0, Protein: >= 0, Carbohydrates: >= 0, Fat: >= 0 })
                 return new BadRequestObjectResult("Provide four non-negative nutrition targets.");
-            try
-            {
-                var options = CompatibilityChecker.CheckCompatibility(profile, request.Recipes, request.Foods).ToList();
-                var draft = MealPlanner.Generate(profile.MealsPerDay, profile.Targets, options, ct);
-                return Overview(date, draft, profile.Targets);
-            }
-            catch (OverflowException)
-            {
-                return new BadRequestObjectResult("A nutrition value or ingredient quantity is too large.");
-            }
+            if (request.Recipes.Any(r => r is null || r.Id <= 0))
+                return new BadRequestObjectResult("Select valid recipe IDs.");
+            selected = request.Recipes.Select(r => r.Id).Distinct().ToArray();
         }
 
-        var current = await GetProfile(userId, ct);
-        if (current is null) return MissingProfile();
-
-        var recipes = await CompatibilityChecker.CheckCompatibility(db, userId, null, ct);
+        // Always check ownership, nutrition and restrictions against PostgreSQL, including for drafts.
+        var recipes = await CompatibilityChecker.CheckCompatibility(db, userId, selected, ct);
+        if (selected is not null && recipes.Count != selected.Length)
+            return new BadRequestObjectResult("Select your own available recipes with valid ingredients and nutrition.");
         var targets = Targets(current);
         var meals = MealPlanner.Generate(current.MealsPerDay, targets, recipes.Values, ct);
         var plan = Overview(date, meals, targets);

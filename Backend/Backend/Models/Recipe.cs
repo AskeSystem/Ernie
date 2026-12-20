@@ -26,14 +26,18 @@ public sealed class Recipe
         NutritionData nd = new NutritionData();
         foreach (var ingredient in Ingredients)
         {
-            nd += ingredient.Recipe.GetNutritionData().PerGrams(ingredient.QuantityG);
+            nd += ingredient.Food.GetNutritionData().PerGrams(ingredient.QuantityG);
         }
         return nd;
     }
     
     public NutritionData GetNutritionData(decimal weight)
     {
-        return GetNutritionData().PerGrams(weight);
+        var total = GetNutritionData();
+        var recipeWeight = GetWeight();
+        if (recipeWeight == 0) return total;
+        total.SetWeight(recipeWeight);
+        return total.PerGrams(weight);
     }
     
 }

@@ -1,3 +1,4 @@
+using Backend.Data;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc.Filters;
 using Microsoft.AspNetCore.Mvc;
@@ -11,9 +12,6 @@ namespace Backend.Controllers
     [ApiDatabaseErrors]
     public abstract class ApiControllerBase : Controller
     {
-        // Match the role claim configured by Program.cs.
-        public const string CatalogRoles = "Administrator,Admin";
-
         // Keep existing join rows when a client sends the same selection again.
         protected static void ReplaceLinks<TEntity, TKey>(DbSet<TEntity> table, IEnumerable<TEntity> current,
             IEnumerable<TKey> requested, Func<TEntity, TKey> key, Func<TKey, TEntity> create)
@@ -29,6 +27,22 @@ namespace Backend.Controllers
             }
 
             table.AddRange(remaining.Select(create));
+        }
+    }
+
+    // Catalog writes use the same PostgreSQL role as /api/me.
+    [AttributeUsage(AttributeTargets.Method)]
+    public sealed class CatalogAdminAttribute : Attribute, IAsyncAuthorizationFilter
+    {
+        public async Task OnAuthorizationAsync(AuthorizationFilterContext context)
+        {
+            var http = context.HttpContext;
+            var db = http.RequestServices.GetRequiredService<ApplicationDbContext>();
+            var account = await ApplicationUsers.ResolveAsync(db, http.User, http.RequestAborted);
+            if (!ApplicationUsers.IsAdmin(account))
+            {
+                context.Result = new ForbidResult();
+            }
         }
     }
 

@@ -1,6 +1,5 @@
 using Backend.Controllers;
 using Backend.Data;
-using Backend.DTO;
 using Backend.Models;
 using Microsoft.EntityFrameworkCore;
 
@@ -69,43 +68,6 @@ internal static class CompatibilityChecker
                 perPortion, warnings.Order().ToArray()));
         }
         return result;
-    }
-
-    // The full-body generation endpoint is a calculator only. Saving always reads PostgreSQL.
-    public static IEnumerable<RecipeOption> CheckCompatibility(
-        NutritionProfileInput profile, RecipeInput[] recipes, FoodInput[] foods)
-    {
-        static HashSet<string> Names(string[] names) =>
-            names.OfType<string>().Select(n => n.Trim()).ToHashSet(StringComparer.OrdinalIgnoreCase);
-
-        var avoided = profile.AvoidedFoodIds.ToHashSet();
-        var allergies = Names(profile.Allergies);
-        var diets = Names(profile.DietaryPreferences);
-        var allowed = new Dictionary<long, Nutrition>();
-
-        foreach (var food in foods.OfType<FoodInput>())
-        {
-            if (food.Id <= 0 || avoided.Contains(food.Id) || food.Allergens is null || food.DietaryLabels is null)
-                continue;
-            if (food.Allergens.Any(a => a?.Name is null || allergies.Contains(a.Name.Trim())) ||
-                !diets.IsSubsetOf(Names(food.DietaryLabels))) continue;
-            if (food is { Calories: >= 0, Protein: >= 0, Carbohydrates: >= 0, Fat: >= 0 })
-                allowed.TryAdd(food.Id, new(food.Calories.Value, food.Protein.Value,
-                    food.Carbohydrates.Value, food.Fat.Value));
-        }
-
-        foreach (var recipe in recipes.OfType<RecipeInput>())
-        {
-            var portions = recipe.Portions ?? recipe.Servings ?? 0;
-            if (recipe.Id <= 0 || portions < 1 || recipe.Tags is null || recipe.Ingredients is not { Length: > 0 })
-                continue;
-            if (recipe.Ingredients.Any(i => i is null || i.Grams <= 0 || !allowed.ContainsKey(i.FoodId)))
-                continue;
-
-            var total = NutritionCalculator.CalculateRecipe(recipe.Ingredients, allowed);
-            yield return new(recipe.Id, recipe.Name, recipe.Tags.OfType<string>().ToArray(),
-                NutritionCalculator.CalculatePerPortion(total, portions), []);
-        }
     }
 
     private static bool ValidFood(Food food) => food.CaloriesKcalPer100g >= 0 &&
