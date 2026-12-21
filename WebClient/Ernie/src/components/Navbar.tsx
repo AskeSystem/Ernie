@@ -1,46 +1,139 @@
-import { NavLink } from 'react-router-dom'
+import {
+  NavLink,
+  useNavigate
+} from 'react-router-dom'
+
+import { useAuth } from '../context/AuthContext'
+
 import './Navbar.css'
 
+
 function Navbar() {
-    return (
-        <header className="navbar">
 
-            <div className="navbar-content">
 
-                <NavLink to="/" className="brand">
-                    ernie<span>.</span>
-                </NavLink>
+  const {
+    user,
+    isAuthenticated,
+    signOut
+  } = useAuth()
 
-                <nav className="nav-links">
 
-                    <NavLink to="/" end>
-                        Home
-                    </NavLink>
+  const navigate = useNavigate()
 
-                    <NavLink to="/foods">
-                        Foods
-                    </NavLink>
 
-                    <NavLink to="/recipes">
-                        Recipes
-                    </NavLink>
+  async function handleLogout() {
 
-                    <NavLink to="/meal-planner">
-                        Meal Planner
-                    </NavLink>
+    try {
 
-                    <NavLink to="/profile">
-                        Profile
-                    </NavLink>
+      await signOut()
 
-                </nav>
+    } catch {
 
-            </div>
+      window.alert(
+        'Your local session was cleared, but the server logout could not be completed.'
+      )
 
-            <div className="navbar-stripes"></div>
+    } finally {
 
-        </header>
-    )
+      navigate('/login')
+
+    }
+
+  }
+
+
+  return (
+
+    <header className="navbar">
+
+      <div className="navbar-content">
+
+        <NavLink to="/" className="brand">
+
+          ernie<span>.</span>
+
+        </NavLink>
+
+
+        <nav className="nav-links">
+
+          <NavLink to="/" end>
+            Home
+          </NavLink>
+
+          <NavLink to="/foods">
+            Foods
+          </NavLink>
+
+          <NavLink to="/recipes">
+            Recipes
+          </NavLink>
+
+          <NavLink to="/meal-planner">
+            Meal Planner
+          </NavLink>
+
+          <NavLink to="/profile">
+            Profile
+          </NavLink>
+
+
+          {isAuthenticated ? (
+
+            <>
+
+              <span className="nav-user">
+
+                {user?.email}
+
+              </span>
+
+
+              <button
+                className="nav-auth-button"
+                onClick={handleLogout}
+              >
+
+                Log out
+
+              </button>
+
+            </>
+
+          ) : (
+
+            <>
+
+              <NavLink to="/login">
+
+                Log in
+
+              </NavLink>
+
+
+              <NavLink
+                to="/register"
+                className="nav-register"
+              >
+
+                Register
+
+              </NavLink>
+
+            </>
+
+          )}
+
+        </nav>
+
+      </div>
+
+      <div className="navbar-stripes"></div>
+
+    </header>
+
+  )
+
 }
 
 export default Navbar

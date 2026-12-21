@@ -80,3 +80,30 @@
         font-size: 13px;
     }
 }
+
+.nav-user {
+  font-size: 13px;
+  color: #555;
+  overflow-wrap: anywhere;
+}
+
+.nav-links {
+  flex-wrap: wrap;
+}
+
+.nav-auth-button,
+.nav-links .nav-register {
+  color: #333;
+  background: #f5bb45;
+  border: none;
+  padding: 9px 16px;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.nav-auth-button:hover,
+.nav-links .nav-register:hover {
+  background: #e8aa2e;
+}

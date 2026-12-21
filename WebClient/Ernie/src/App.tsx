@@ -1,13 +1,22 @@
 import { useState } from 'react'
-import { BrowserRouter, Routes, Route } from 'react-router-dom'
+
+import {
+  BrowserRouter,
+  Routes,
+  Route
+} from 'react-router-dom'
 
 import Navbar from './components/Navbar'
+
+import AuthProvider from './context/AuthProvider'
+import { useAuth } from './context/AuthContext'
 
 import HomePage from './pages/HomePage'
 import FoodsPage from './pages/FoodsPage'
 import RecipesPage from './pages/RecipesPage'
 import MealPlannerPage from './pages/MealPlannerPage'
 import ProfilePage from './pages/ProfilePage'
+import AuthPage from './pages/AuthPage'
 
 import { mockRecipes } from './data/mockRecipes'
 import { mockFoods } from './data/mockFoods'
@@ -24,7 +33,11 @@ import type {
 import './App.css'
 
 
-function App() {
+function AppContent() {
+
+
+  const { isAuthenticated } = useAuth()
+
 
   const [recipes, setRecipes] =
     useState<Recipe[]>(mockRecipes)
@@ -38,16 +51,15 @@ function App() {
   const [plan, setPlan] =
     useState<MealPlan | null>(null)
 
-
-  // NEW: SAVED MEAL PLANS
-
   const [savedPlans, setSavedPlans] =
     useState<SavedMealPlan[]>([])
 
 
   // SAVE OR UPDATE A PLAN
 
-  function saveMealPlan(newPlan: SavedMealPlan) {
+  function saveMealPlan(
+    newPlan: SavedMealPlan
+  ) {
 
     setSavedPlans(previousPlans => {
 
@@ -55,8 +67,6 @@ function App() {
         item => item.date === newPlan.date
       )
 
-
-      // UPDATE EXISTING DATE
 
       if (existingPlan) {
 
@@ -71,32 +81,46 @@ function App() {
       }
 
 
-      // ADD NEW DATE
-
       return [...previousPlans, newPlan]
 
     })
 
   }
 
-  // DELETE A SAVED MEAL PLAN
 
-function deleteMealPlan(date: string) {
+  // DELETE SAVED MEAL PLAN
 
-  setSavedPlans(previousPlans =>
-    previousPlans.filter(
-      plan => plan.date !== date
+  function deleteMealPlan(date: string) {
+
+    setSavedPlans(previousPlans =>
+
+      previousPlans.filter(
+        plan => plan.date !== date
+      )
+
     )
-  )
 
-}
+  }
 
 
   return (
 
-    <BrowserRouter>
+    <>
 
       <Navbar />
+
+
+      {isAuthenticated && (
+
+        <div className="demo-notice">
+
+          Signed in. Food, recipe and meal plan
+          pages are still using demo data.
+
+        </div>
+
+      )}
+
 
       <Routes>
 
@@ -104,6 +128,29 @@ function deleteMealPlan(date: string) {
           path="/"
           element={<HomePage />}
         />
+
+
+        <Route
+          path="/login"
+          element={
+            <AuthPage
+              key="login"
+              mode="login"
+            />
+          }
+        />
+
+
+        <Route
+          path="/register"
+          element={
+            <AuthPage
+              key="register"
+              mode="register"
+            />
+          }
+        />
+
 
         <Route
           path="/foods"
@@ -113,6 +160,7 @@ function deleteMealPlan(date: string) {
             />
           }
         />
+
 
         <Route
           path="/recipes"
@@ -124,6 +172,7 @@ function deleteMealPlan(date: string) {
             />
           }
         />
+
 
         <Route
           path="/meal-planner"
@@ -141,6 +190,7 @@ function deleteMealPlan(date: string) {
           }
         />
 
+
         <Route
           path="/profile"
           element={
@@ -153,6 +203,44 @@ function deleteMealPlan(date: string) {
         />
 
       </Routes>
+
+    </>
+
+  )
+
+}
+
+
+// RESET TEMPORARY DATA WHEN ACCOUNT CHANGES
+
+function SessionContent() {
+
+  const { user } = useAuth()
+
+  return (
+
+    <AppContent
+      key={user?.userId ?? 'guest'}
+    />
+
+  )
+
+}
+
+
+// MAIN APPLICATION
+
+function App() {
+
+  return (
+
+    <BrowserRouter>
+
+      <AuthProvider>
+
+        <SessionContent />
+
+      </AuthProvider>
 
     </BrowserRouter>
 
